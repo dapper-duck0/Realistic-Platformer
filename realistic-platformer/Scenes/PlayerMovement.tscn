@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dijhskyeeuj6a"]
 
 [ext_resource type="Script" uid="uid://cg55nf05okxd8" path="res://Scripts/PlayerMovement.gd" id="1_2oseh"]
-[ext_resource type="Texture2D" uid="uid://cqpxl0x7n06hk" path="res://Assets/Sprites/MushroomOfNOBROKENLEGS.png" id="2_tcp37"]
+[ext_resource type="Texture2D" uid="uid://bmxj25pswqmw4" path="res://Assets/Sprites/Player.png" id="2_2oseh"]
 [ext_resource type="Texture2D" uid="uid://ehoh5tsdr8y6" path="res://Assets/Sprites/DIRT.png" id="3_rrqwu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jhxb0"]
@@ -15,15 +15,17 @@ size = Vector2(99.35486, 100.96776)
 script = ExtResource("1_2oseh")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=2097599471]
-position = Vector2(4, 5)
-texture = ExtResource("2_tcp37")
+position = Vector2(-1, 1)
+texture = ExtResource("2_2oseh")
+region_enabled = true
+region_rect = Rect2(26.590923, 23.32537, 37.489574, 44.56701)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1945198469]
 scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_jhxb0")
 
 [node name="CoyoteTimer" type="Timer" parent="Player" unique_id=1714428341]
-wait_time = 10.0
+wait_time = 0.1
 one_shot = true
 
 [node name="JumpBufferTimer" type="Timer" parent="Player" unique_id=1108897704]
@@ -83,6 +85,34 @@ position = Vector2(3.8146973e-06, 0)
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=136133437]
+position = Vector2(0.32258224, 0.48386383)
+scale = Vector2(0.99999994, 0.9999999)
+shape = SubResource("RectangleShape2D_80o3c")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=192023779]
+position = Vector2(419, 36)
+scale = Vector2(2.7299998, 0.31)
+texture = ExtResource("3_rrqwu")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D3" unique_id=450798178]
+position = Vector2(3.8146973e-06, 0)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D3/StaticBody2D" unique_id=988282835]
+position = Vector2(0.32258224, 0.48386383)
+scale = Vector2(0.99999994, 0.9999999)
+shape = SubResource("RectangleShape2D_80o3c")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=807903113]
+position = Vector2(926.00006, 38)
+scale = Vector2(2.7299998, 0.31)
+texture = ExtResource("3_rrqwu")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D4" unique_id=1364300813]
+position = Vector2(3.8146973e-06, 0)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D4/StaticBody2D" unique_id=192179427]
 position = Vector2(0.32258224, 0.48386383)
 scale = Vector2(0.99999994, 0.9999999)
 shape = SubResource("RectangleShape2D_80o3c")
