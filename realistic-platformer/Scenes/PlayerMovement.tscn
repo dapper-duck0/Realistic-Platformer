@@ -104,7 +104,7 @@ scale = Vector2(0.99999994, 0.9999999)
 shape = SubResource("RectangleShape2D_80o3c")
 
 [node name="Sprite2D4" type="Sprite2D" parent="." unique_id=807903113]
-position = Vector2(926.00006, 38)
+position = Vector2(734, 36)
 scale = Vector2(2.7299998, 0.31)
 texture = ExtResource("3_rrqwu")
 
@@ -113,6 +113,20 @@ position = Vector2(3.8146973e-06, 0)
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D4/StaticBody2D" unique_id=192179427]
+position = Vector2(0.32258224, 0.48386383)
+scale = Vector2(0.99999994, 0.9999999)
+shape = SubResource("RectangleShape2D_80o3c")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=756702784]
+position = Vector2(750, -20)
+scale = Vector2(2.7299998, 0.31)
+texture = ExtResource("3_rrqwu")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D5" unique_id=611345732]
+position = Vector2(3.8146973e-06, 0)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D5/StaticBody2D" unique_id=612766100]
 position = Vector2(0.32258224, 0.48386383)
 scale = Vector2(0.99999994, 0.9999999)
 shape = SubResource("RectangleShape2D_80o3c")

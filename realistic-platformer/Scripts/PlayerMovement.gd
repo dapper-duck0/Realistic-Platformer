@@ -36,11 +36,13 @@ func _physics_process(delta: float) -> void:
 		max_speed /= 3
 		acceleration /= 3 
 		jump_height += 50
+		$CollisionShape2D.shape.size /= 2
 		
 	if Input.is_action_just_released("legsbreak"):
 		max_speed *= 3
 		acceleration *= 3
 		jump_height -= 50
+		$CollisionShape2D.shape.size *= 2
 	
 	if is_on_floor():
 		coyote_time_activated = false
