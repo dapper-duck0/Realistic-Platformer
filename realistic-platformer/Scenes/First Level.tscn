@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cqpxl0x7n06hk" path="res://Assets/Sprites/MushroomOfNOBROKENLEGS.png" id="2_qe532"]
 [ext_resource type="Texture2D" uid="uid://ehoh5tsdr8y6" path="res://Assets/Sprites/DIRT.png" id="3_xvfd8"]
 [ext_resource type="Texture2D" uid="uid://dvlooaip3y6ij" path="res://Assets/Sprites/ReverseControllsMusroom.png" id="4_kcrqe"]
+[ext_resource type="PackedScene" uid="uid://cmongmi7esypk" path="res://Prefab/PlayerPrefab.tscn" id="5_qe532"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tqg4s"]
 size = Vector2(34, 28)
@@ -22,7 +23,7 @@ size = Vector2(99, 117)
 position = Vector2(-16, 114)
 freeze_mode = 1
 script = ExtResource("1_qs267")
-playerInput = NodePath("../CharacterBody2D")
+playerInput = NodePath("../Player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1643807331]
 position = Vector2(230, 511)
@@ -72,3 +73,6 @@ texture = ExtResource("4_kcrqe")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=67920206]
 position = Vector2(-5, 2)
 shape = SubResource("RectangleShape2D_n7adr")
+
+[node name="Player" parent="." unique_id=120146716 instance=ExtResource("5_qe532")]
+position = Vector2(397, 586)

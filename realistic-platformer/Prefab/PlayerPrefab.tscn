@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cmongmi7esypk"]
+
+[ext_resource type="Script" uid="uid://cg55nf05okxd8" path="res://Scripts/PlayerMovement.gd" id="1_wuoir"]
+[ext_resource type="Texture2D" uid="uid://bmxj25pswqmw4" path="res://Assets/Sprites/Player.png" id="2_hch3g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jhxb0"]
+
+[node name="Player" type="CharacterBody2D" unique_id=120146716]
+script = ExtResource("1_wuoir")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=124293844]
+position = Vector2(-1, 1)
+texture = ExtResource("2_hch3g")
+region_enabled = true
+region_rect = Rect2(26.590923, 23.32537, 37.489574, 44.56701)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448027884]
+scale = Vector2(1, 2)
+shape = SubResource("RectangleShape2D_jhxb0")
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=745912986]
+wait_time = 0.1
+one_shot = true
+
+[node name="JumpBufferTimer" type="Timer" parent="." unique_id=493240022]
+wait_time = 0.1
+one_shot = true
+
+[node name="Left_HeadNudge" type="RayCast2D" parent="." unique_id=1434221970]
+position = Vector2(-9.5, -19)
+target_position = Vector2(0, -2)
+hit_from_inside = true
+
+[node name="Left_HeadNudge2" type="RayCast2D" parent="." unique_id=331571468]
+position = Vector2(-7.5, -19)
+target_position = Vector2(0, -2)
+hit_from_inside = true
+
+[node name="Right_HeadNudge" type="RayCast2D" parent="." unique_id=241032965]
+position = Vector2(7.5, -19)
+target_position = Vector2(0, -2)
+hit_from_inside = true
+
+[node name="Right_HeadNudge2" type="RayCast2D" parent="." unique_id=542476826]
+position = Vector2(9.5, -19)
+target_position = Vector2(0, -2)
+hit_from_inside = true
+
+[node name="Right_LedgeHop" type="RayCast2D" parent="." unique_id=888572856]
+position = Vector2(9, 18)
+target_position = Vector2(2, 0)
+hit_from_inside = true
+
+[node name="Left_LedgeHop" type="RayCast2D" parent="." unique_id=890383553]
+position = Vector2(-9, 18)
+target_position = Vector2(-2, 0)
+hit_from_inside = true
+
+[node name="Left_LedgeHop2" type="RayCast2D" parent="." unique_id=1800377865]
+position = Vector2(-9, 13)
+target_position = Vector2(-2, 0)
+hit_from_inside = true
+
+[node name="Right_LedgeHop3" type="RayCast2D" parent="." unique_id=1016060863]
+position = Vector2(9, 13)
+target_position = Vector2(2, 0)
+hit_from_inside = true
+
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=364131735]
+position_smoothing_enabled = true
