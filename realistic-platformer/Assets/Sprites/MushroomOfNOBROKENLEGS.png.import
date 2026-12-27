@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ehoh5tsdr8y6"
-path="res://.godot/imported/pixil-frame-0.png-a2e31a95b3cbede65ca0199dd03fa26b.ctex"
+uid="uid://cqpxl0x7n06hk"
+path="res://.godot/imported/MushroomOfNOBROKENLEGS.png-b54b8ca11d322e0d2c6104c3ae9f7a78.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/pixil-frame-0.png"
-dest_files=["res://.godot/imported/pixil-frame-0.png-a2e31a95b3cbede65ca0199dd03fa26b.ctex"]
+source_file="res://Assets/Sprites/MushroomOfNOBROKENLEGS.png"
+dest_files=["res://.godot/imported/MushroomOfNOBROKENLEGS.png-b54b8ca11d322e0d2c6104c3ae9f7a78.ctex"]
 
 [params]
 

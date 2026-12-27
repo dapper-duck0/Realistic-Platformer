@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cp1ndop83hf1a"]
 
-[ext_resource type="Texture2D" uid="uid://ehoh5tsdr8y6" path="res://Assets/Sprites/pixil-frame-0.png" id="1_j2sab"]
+[ext_resource type="Texture2D" uid="uid://ehoh5tsdr8y6" path="res://Assets/Sprites/DIRT.png" id="1_j2sab"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m0m4e"]
 size = Vector2(502.5, 103)
