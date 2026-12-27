@@ -1,6 +1,8 @@
 extends RigidBody2D
 
 @export var BaseMoveSpeed = 5.0
+@export var playerInput = CharacterBody2D
+
 var velocity
 
 func _ready():
@@ -14,3 +16,6 @@ func _physics_process(delta: float) -> void:
 	var collision = move_and_collide(velocity * delta)
 	if collision:
 		BaseMoveSpeed = BaseMoveSpeed * -1
+	if collision and collision.get_collider() == playerInput:
+		queue_free()
+		
