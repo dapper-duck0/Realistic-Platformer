@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://cp1ndop83hf1a"]
 
 [ext_resource type="Texture2D" uid="uid://ehoh5tsdr8y6" path="res://Assets/Sprites/DIRT.png" id="1_j2sab"]
+[ext_resource type="Texture2D" uid="uid://cqpxl0x7n06hk" path="res://Assets/Sprites/MushroomOfNOBROKENLEGS.png" id="2_61087"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m0m4e"]
-size = Vector2(502.5, 103)
+size = Vector2(95.75, 103)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j2sab"]
 size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tqg4s"]
+size = Vector2(34, 28)
 
 [node name="Node2D" type="Node2D" unique_id=1326420450]
 
@@ -16,7 +20,21 @@ size = Vector2(100, 100)
 position = Vector2(53, 600)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/StaticBody2D" unique_id=689281718]
-position = Vector2(201.75, 0)
+position = Vector2(818, -99)
+shape = SubResource("RectangleShape2D_m0m4e")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Floor" unique_id=874392137]
+position = Vector2(106, 1200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/StaticBody2D2" unique_id=431829601]
+position = Vector2(-58.875, -696)
+shape = SubResource("RectangleShape2D_m0m4e")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Floor" unique_id=534326529]
+position = Vector2(212, 2400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/StaticBody2D3" unique_id=1109571532]
+position = Vector2(-58.875, -696)
 shape = SubResource("RectangleShape2D_m0m4e")
 
 [node name="PixilFrame0" type="Sprite2D" parent="Floor" unique_id=556478647]
@@ -39,6 +57,19 @@ texture = ExtResource("1_j2sab")
 position = Vector2(455, 600)
 texture = ExtResource("1_j2sab")
 
+[node name="PixilFrame5" type="Sprite2D" parent="Floor" unique_id=1015898218]
+position = Vector2(712.5, 599)
+scale = Vector2(4.15, 1)
+texture = ExtResource("1_j2sab")
+
+[node name="PixilFrame6" type="Sprite2D" parent="Floor" unique_id=963479389]
+position = Vector2(48, 499)
+texture = ExtResource("1_j2sab")
+
+[node name="PixilFrame7" type="Sprite2D" parent="Floor" unique_id=1220245903]
+position = Vector2(872, 497)
+texture = ExtResource("1_j2sab")
+
 [node name="Temp Player Test Physics" type="RigidBody2D" parent="." unique_id=913269548]
 position = Vector2(522, 113)
 
@@ -50,3 +81,13 @@ shape = SubResource("RectangleShape2D_j2sab")
 
 [node name="Camera2D" type="Camera2D" parent="Temp Player Test Physics" unique_id=795912925]
 zoom = Vector2(0.7, 0.7)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1201911108]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1643807331]
+position = Vector2(230, 511)
+shape = SubResource("RectangleShape2D_tqg4s")
+
+[node name="MushroomOfNobrokenlegs" type="Sprite2D" parent="RigidBody2D" unique_id=233796389]
+position = Vector2(235, 511)
+texture = ExtResource("2_61087")
