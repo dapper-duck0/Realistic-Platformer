@@ -1,3 +1,38 @@
 [gd_scene format=3 uid="uid://dijhskyeeuj6a"]
 
+[sub_resource type="ImageTexture" id="ImageTexture_pn5vi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jhxb0"]
+
 [node name="PlayerMovement" type="Node2D" unique_id=428078599]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2019510701]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=2097599471]
+texture = SubResource("ImageTexture_pn5vi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1945198469]
+shape = SubResource("RectangleShape2D_jhxb0")
+
+[node name="CoyoteTimer" type="Timer" parent="CharacterBody2D" unique_id=1714428341]
+wait_time = 0.1
+one_shot = true
+
+[node name="JumpBufferTimer" type="Timer" parent="CharacterBody2D" unique_id=1108897704]
+wait_time = 0.1
+one_shot = true
+
+[node name="Left_HeadNudge" type="RayCast2D" parent="CharacterBody2D" unique_id=1221388694]
+position = Vector2(-7, -7)
+target_position = Vector2(0, -2)
+hit_from_inside = true
+
+[node name="Left_HeadNudge2" type="RayCast2D" parent="CharacterBody2D" unique_id=1923260646]
+position = Vector2(-5, -7)
+target_position = Vector2(0, -2)
+hit_from_inside = true
+
+[node name="Right_HeadNudge3" type="RayCast2D" parent="CharacterBody2D" unique_id=1167391057]
+position = Vector2(7, -7)
+target_position = Vector2(0, -2)
+hit_from_inside = true
