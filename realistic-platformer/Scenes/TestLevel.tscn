@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://cjpinh561cyue"]
+
+[ext_resource type="Texture2D" uid="uid://cxbscxbei7eeg" path="res://Assets/Sprites/walls-floors/pixilart-sprite(2).png" id="1_bhm8u"]
+[ext_resource type="PackedScene" uid="uid://cmongmi7esypk" path="res://Prefab/PlayerPrefab.tscn" id="2_5ms4e"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bhm8u"]
+texture = ExtResource("1_bhm8u")
+texture_region_size = Vector2i(100, 100)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+18:0/0 = 0
+19:0/0 = 0
+20:0/0 = 0
+21:0/0 = 0
+22:0/0 = 0
+23:0/0 = 0
+24:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+19:1/0 = 0
+20:1/0 = 0
+21:1/0 = 0
+22:1/0 = 0
+23:1/0 = 0
+24:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+16:2/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+19:2/0 = 0
+20:2/0 = 0
+21:2/0 = 0
+22:2/0 = 0
+23:2/0 = 0
+24:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+17:3/0 = 0
+18:3/0 = 0
+19:3/0 = 0
+20:3/0 = 0
+21:3/0 = 0
+22:3/0 = 0
+23:3/0 = 0
+24:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+16:4/0 = 0
+17:4/0 = 0
+18:4/0 = 0
+19:4/0 = 0
+20:4/0 = 0
+21:4/0 = 0
+22:4/0 = 0
+23:4/0 = 0
+24:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+16:5/0 = 0
+17:5/0 = 0
+18:5/0 = 0
+19:5/0 = 0
+20:5/0 = 0
+21:5/0 = 0
+22:5/0 = 0
+23:5/0 = 0
+24:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_eon1o"]
+tile_size = Vector2i(25, 25)
+sources/0 = SubResource("TileSetAtlasSource_bhm8u")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ms4e"]
+size = Vector2(903, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shgkq"]
+size = Vector2(100, 24.5)
+
+[node name="Node2D" type="Node2D" unique_id=600708594]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1174935177]
+tile_set = SubResource("TileSet_eon1o")
+format = 2
+layer_0/tile_data = PackedInt32Array(1572865, 131072, 0, 1572869, 131072, 0, 1572873, 131072, 0, 1572877, 131072, 0, 1572881, 131072, 0, 1572885, 131072, 0, 1572889, 196608, 0, 1572893, 131072, 0, 1572897, 196608, 0, 1572901, 0, 0, 1572905, 0, 0, 1310765, 131072, 0, 1572909, 0, 0, 1310761, 0, 0, 1310757, 65536, 0, 1310753, 65536, 0, 1310749, 0, 0, 1310745, 65536, 0, 1310721, 65536, 0, 1310725, 0, 0, 1310729, 0, 0, 1310733, 65536, 0, 1310737, 0, 0, 1310741, 0, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="TileMap" unique_id=1352921920]
+position = Vector2(438, 650)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMap/StaticBody2D" unique_id=604446579]
+shape = SubResource("RectangleShape2D_5ms4e")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="TileMap" unique_id=2040191464]
+position = Vector2(1139, 551)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMap/StaticBody2D2" unique_id=836159720]
+shape = SubResource("RectangleShape2D_shgkq")
+
+[node name="Player" parent="." unique_id=120146716 instance=ExtResource("2_5ms4e")]
+position = Vector2(82, 584)
