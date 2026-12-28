@@ -246,4 +246,7 @@ func update_animation() -> void:
 				PlayerAnim.current_animation = "walk"
 
 		PlayerState.SPRINTING:
-			PlayerAnim.current_animation = "walk"
+			if legs_broken:
+				PlayerAnim.current_animation = "Run"
+			else:	
+				PlayerAnim.current_animation = "RunWalk"

@@ -55,6 +55,42 @@ tracks/0/keys = {
 "values": [Rect2(26.590923, 23.32537, 37.489574, 44.56701)]
 }
 
+[sub_resource type="Animation" id="Animation_8uh25"]
+resource_name = "Run"
+length = 0.25000625
+loop_mode = 1
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Rect2(628, 32, 49.489563, 44.56701), Rect2(724, 32, 49.489563, 44.56701), Rect2(828, 32, 49.489563, 44.56701)]
+}
+
+[sub_resource type="Animation" id="Animation_4i0xh"]
+resource_name = "RunWalk"
+length = 0.18750625
+loop_mode = 1
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.0026064985, 0.0630746, 0.12396873, 0.17746933),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(24, 24, 49.489563, 44.56701), Rect2(124, 24, 49.489563, 44.56701), Rect2(224, 24, 49.489563, 44.56701), Rect2(320, 24, 49.489563, 44.56701)]
+}
+
 [sub_resource type="Animation" id="Animation_hch3g"]
 resource_name = "idle"
 loop_mode = 1
@@ -95,6 +131,8 @@ _data = {
 &"Crawl": SubResource("Animation_wuoir"),
 &"IdleCrawl": SubResource("Animation_2yvt5"),
 &"RESET": SubResource("Animation_tcp37"),
+&"Run": SubResource("Animation_8uh25"),
+&"RunWalk": SubResource("Animation_4i0xh"),
 &"idle": SubResource("Animation_hch3g"),
 &"walk": SubResource("Animation_rrqwu")
 }
