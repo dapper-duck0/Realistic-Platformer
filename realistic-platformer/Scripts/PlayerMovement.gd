@@ -69,9 +69,11 @@ func _input(event: InputEvent) -> void:
 		legs_broken = !legs_broken
 		
 		if legs_broken:
+			jump_height += 30
 			Collision.scale /= 2
 		else:
 			Collision.scale *= 2
+			jump_height -= 30
 		print("Legs Broken: ", legs_broken)
 
 
@@ -146,7 +148,10 @@ func handle_movement(delta: float) -> void:
 		PlayerState.SPRINTING:
 			current_speed *= SPRINT_MULTIPLIER
 			current_acceleration *= SPRINT_MULTIPLIER
-
+	if legs_broken:
+		current_speed /= SPRINT_MULTIPLIER
+		current_acceleration /= SPRINT_MULTIPLIER
+		
 	# Horizontal movement
 	var target_velocity: float = x_input * current_speed
 
@@ -229,7 +234,10 @@ func update_animation() -> void:
 	match state:
 
 		PlayerState.IDLE:
-			PlayerAnim.current_animation = "idle"
+			if legs_broken:
+				PlayerAnim.current_animation = "IdleCrawl"
+			else:	
+				PlayerAnim.current_animation = "idle"
 
 		PlayerState.WALKING:
 			if legs_broken:
