@@ -1,70 +1,150 @@
 [gd_scene format=3 uid="uid://cmongmi7esypk"]
 
 [ext_resource type="Script" uid="uid://cg55nf05okxd8" path="res://Scripts/PlayerMovement.gd" id="1_wuoir"]
-[ext_resource type="Texture2D" uid="uid://bmxj25pswqmw4" path="res://Assets/Sprites/Player.png" id="2_hch3g"]
+[ext_resource type="Texture2D" uid="uid://bn23tjm1fno4f" path="res://Assets/Sprites/mOVEMAN.png" id="2_wuoir"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jhxb0"]
 
-[node name="Player" type="CharacterBody2D" unique_id=120146716]
+[sub_resource type="Animation" id="Animation_wuoir"]
+resource_name = "Crawl"
+length = 0.13333667362071572
+loop_mode = 1
+step = 0.14285715
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033994615, 0.06742423, 0.096845716, 0.13333668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(432, 28, 40, 44.56701), Rect2(532, 28, 40, 44.56701), Rect2(632, 28, 40, 44.56701), Rect2(732, 28, 40, 44.56701), Rect2(832, 28, 44, 44.56701)]
+}
+
+[sub_resource type="Animation" id="Animation_tcp37"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(26.590923, 23.32537, 37.489574, 44.56701)]
+}
+
+[sub_resource type="Animation" id="Animation_hch3g"]
+resource_name = "idle"
+length = 0.42858573344498874
+loop_mode = 1
+step = 0.14285715
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14465563, 0.28685945),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Rect2(928, 24, 40, 44.56701), Rect2(1028, 24, 40, 44.56701), Rect2(1124, 24, 40, 44.56701)]
+}
+
+[sub_resource type="Animation" id="Animation_rrqwu"]
+resource_name = "walk"
+length = 0.3333416766010225
+loop_mode = 2
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0837531, 0.16546345, 0.2471738),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(26.590923, 23.32537, 37.489574, 44.56701), Rect2(128, 24, 37.489574, 44.56701), Rect2(228, 24, 37.489574, 44.56701), Rect2(328, 24, 37.489574, 44.56701)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_80o3c"]
+_data = {
+&"Crawl": SubResource("Animation_wuoir"),
+&"RESET": SubResource("Animation_tcp37"),
+&"idle": SubResource("Animation_hch3g"),
+&"walk": SubResource("Animation_rrqwu")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=2025709935]
 script = ExtResource("1_wuoir")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=124293844]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=929970717]
 position = Vector2(-1, 1)
-texture = ExtResource("2_hch3g")
+texture = ExtResource("2_wuoir")
 region_enabled = true
 region_rect = Rect2(26.590923, 23.32537, 37.489574, 44.56701)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448027884]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=379961295]
 scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_jhxb0")
 
-[node name="CoyoteTimer" type="Timer" parent="." unique_id=745912986]
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=1921653595]
 wait_time = 0.1
 one_shot = true
 
-[node name="JumpBufferTimer" type="Timer" parent="." unique_id=493240022]
+[node name="JumpBufferTimer" type="Timer" parent="." unique_id=819564863]
 wait_time = 0.1
 one_shot = true
 
-[node name="Left_HeadNudge" type="RayCast2D" parent="." unique_id=1434221970]
+[node name="Left_HeadNudge" type="RayCast2D" parent="." unique_id=102743518]
 position = Vector2(-9.5, -19)
 target_position = Vector2(0, -2)
 hit_from_inside = true
 
-[node name="Left_HeadNudge2" type="RayCast2D" parent="." unique_id=331571468]
+[node name="Left_HeadNudge2" type="RayCast2D" parent="." unique_id=1164168214]
 position = Vector2(-7.5, -19)
 target_position = Vector2(0, -2)
 hit_from_inside = true
 
-[node name="Right_HeadNudge" type="RayCast2D" parent="." unique_id=241032965]
+[node name="Right_HeadNudge" type="RayCast2D" parent="." unique_id=371926463]
 position = Vector2(7.5, -19)
 target_position = Vector2(0, -2)
 hit_from_inside = true
 
-[node name="Right_HeadNudge2" type="RayCast2D" parent="." unique_id=542476826]
+[node name="Right_HeadNudge2" type="RayCast2D" parent="." unique_id=271570775]
 position = Vector2(9.5, -19)
 target_position = Vector2(0, -2)
 hit_from_inside = true
 
-[node name="Right_LedgeHop" type="RayCast2D" parent="." unique_id=888572856]
+[node name="Right_LedgeHop" type="RayCast2D" parent="." unique_id=1987089321]
 position = Vector2(9, 18)
 target_position = Vector2(2, 0)
 hit_from_inside = true
 
-[node name="Left_LedgeHop" type="RayCast2D" parent="." unique_id=890383553]
+[node name="Left_LedgeHop" type="RayCast2D" parent="." unique_id=1850492454]
 position = Vector2(-9, 18)
 target_position = Vector2(-2, 0)
 hit_from_inside = true
 
-[node name="Left_LedgeHop2" type="RayCast2D" parent="." unique_id=1800377865]
+[node name="Left_LedgeHop2" type="RayCast2D" parent="." unique_id=2023500515]
 position = Vector2(-9, 13)
 target_position = Vector2(-2, 0)
 hit_from_inside = true
 
-[node name="Right_LedgeHop3" type="RayCast2D" parent="." unique_id=1016060863]
+[node name="Right_LedgeHop3" type="RayCast2D" parent="." unique_id=150443967]
 position = Vector2(9, 13)
 target_position = Vector2(2, 0)
 hit_from_inside = true
 
-[node name="PlayerCamera" type="Camera2D" parent="." unique_id=364131735]
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=1814233800]
 position_smoothing_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=698341776]
+libraries/ = SubResource("AnimationLibrary_80o3c")

@@ -1,10 +1,49 @@
 [gd_scene format=3 uid="uid://dijhskyeeuj6a"]
 
 [ext_resource type="Script" uid="uid://cg55nf05okxd8" path="res://Scripts/PlayerMovement.gd" id="1_2oseh"]
-[ext_resource type="Texture2D" uid="uid://bmxj25pswqmw4" path="res://Assets/Sprites/Player.png" id="2_2oseh"]
+[ext_resource type="Texture2D" uid="uid://bn23tjm1fno4f" path="res://Assets/Sprites/mOVEMAN.png" id="2_2oseh"]
 [ext_resource type="Texture2D" uid="uid://ehoh5tsdr8y6" path="res://Assets/Sprites/DIRT.png" id="3_rrqwu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jhxb0"]
+
+[sub_resource type="Animation" id="Animation_tcp37"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(26.590923, 23.32537, 37.489574, 44.56701)]
+}
+
+[sub_resource type="Animation" id="Animation_rrqwu"]
+resource_name = "walk"
+length = 0.3333416766010225
+loop_mode = 2
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0837531, 0.16546345, 0.2471738),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(26.590923, 23.32537, 37.489574, 44.56701), Rect2(128, 24, 37.489574, 44.56701), Rect2(228, 24, 37.489574, 44.56701), Rect2(328, 24, 37.489574, 44.56701)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_80o3c"]
+_data = {
+&"RESET": SubResource("Animation_tcp37"),
+&"walk": SubResource("Animation_rrqwu")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_80o3c"]
 size = Vector2(99.35486, 100.96776)
@@ -75,6 +114,9 @@ hit_from_inside = true
 [node name="PlayerCamera" type="Camera2D" parent="Player" unique_id=1340173072]
 position_smoothing_enabled = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=1863472610]
+libraries/ = SubResource("AnimationLibrary_80o3c")
+
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1141284174]
 position = Vector2(86.5, 34.5)
 scale = Vector2(2.7299998, 0.31)
@@ -85,7 +127,7 @@ position = Vector2(3.8146973e-06, 0)
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=136133437]
-position = Vector2(0.32258224, 0.48386383)
+position = Vector2(0.18314618, 1.6129091)
 scale = Vector2(0.99999994, 0.9999999)
 shape = SubResource("RectangleShape2D_80o3c")
 

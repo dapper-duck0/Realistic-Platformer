@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Realistic Platformer"
-run/main_scene="uid://q102r0iexa0i"
+run/main_scene="uid://cp1ndop83hf1a"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

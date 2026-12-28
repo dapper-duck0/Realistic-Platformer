@@ -1,72 +1,234 @@
 extends CharacterBody2D
 
+# ==========================================
+# STATES
+# ==========================================
+
+enum PlayerState {
+	IDLE,
+	WALKING,
+	SPRINTING
+}
+
+var state: PlayerState = PlayerState.IDLE
+
+
+# ==========================================
+# NODES
+# ==========================================
+
 @onready var CoyoteTimer: Timer = $CoyoteTimer
 @onready var JumpBufferTimer: Timer = $JumpBufferTimer
+@onready var Collision: CollisionShape2D = $CollisionShape2D
+@onready var PlayerAnim: AnimationPlayer = $AnimationPlayer
+
+
+# ==========================================
+# MOVEMENT SETTINGS
+# ==========================================
+
+@export var jump_height: float = -350.0
+
+var gravity: float = 9.0
+const MAX_GRAVITY: float = 13.0
+
+@export var max_speed: float = 200.0
+@export var acceleration: float = 50.0
+@export var friction: float = 50.0
+
+
+# ==========================================
+# STATE MODIFIERS
+# ==========================================
+
+const SPRINT_MULTIPLIER: float = 2.0
 
 var coyote_time_activated: bool = false
+var x_input: float = 0.0
 
-var  jump_height: float = -350.0 ##350-
-var gravity: float = 9.0
-const max_gravity: float = 13
+# Legs broken check
+var legs_broken: bool = false
 
-var max_speed: float = 200 ##300-
-var acceleration: float = 50 ## 100
-const friction: float = 50
 
-# Called when the node enters the scene tree for the first time.
+# ==========================================
+# READY
+# ==========================================
+
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# ==========================================
+# INPUT
+# ==========================================
+
+func _input(event: InputEvent) -> void:
+
+	if event.is_action_pressed("legsbreak") and !event.is_echo():
+		legs_broken = !legs_broken
+
+		print("Legs Broken: ", legs_broken)
+
+
+# ==========================================
+# PHYSICS
+# ==========================================
+
 func _physics_process(delta: float) -> void:
-	var x_input: float = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
-	var velocity_weight: float = delta * (acceleration if x_input else friction)
-	velocity.x = lerp(velocity.x, x_input * max_speed, velocity_weight)
-	
-	if Input.is_action_just_pressed("sprint"):
-		max_speed *= 2
-		acceleration *= 2
-		
-	if Input.is_action_just_released("sprint"):
-		max_speed /= 2
-		acceleration /= 2 
-	
-	if Input.is_action_just_pressed("legsbreak"):
-		max_speed /= 3
-		acceleration /= 3 
-		jump_height += 50
-		$CollisionShape2D.shape.size /= 2
-		
-	if Input.is_action_just_released("legsbreak"):
-		max_speed *= 3
-		acceleration *= 3
-		jump_height -= 50
-		$CollisionShape2D.shape.size *= 2
-	
+
+	# Get movement input
+	x_input = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
+
+	# Update player state
+	update_state()
+
+	# Apply movement
+	handle_movement(delta)
+
+	# Handle gravity
+	handle_gravity(delta)
+
+	# Handle jumping
+	handle_jump()
+
+	# Update animation
+	update_animation()
+
+	move_and_slide()
+
+
+# ==========================================
+# STATE MANAGEMENT
+# ==========================================
+
+func update_state() -> void:
+
+	var new_state: PlayerState
+
+	if Input.is_action_pressed("sprint") and x_input != 0:
+		new_state = PlayerState.SPRINTING
+
+	elif x_input != 0:
+		new_state = PlayerState.WALKING
+
+	else:
+		new_state = PlayerState.IDLE
+
+	# Only update when the state actually changes
+	if state != new_state:
+		change_state(new_state)
+
+
+func change_state(new_state: PlayerState) -> void:
+
+	state = new_state
+
+	print("Player State: ", PlayerState.keys()[state])
+
+
+# ==========================================
+# MOVEMENT
+# ==========================================
+
+func handle_movement(delta: float) -> void:
+
+	var current_speed: float = max_speed
+	var current_acceleration: float = acceleration
+
+	# Modify stats based on state
+	match state:
+
+		PlayerState.SPRINTING:
+			current_speed *= SPRINT_MULTIPLIER
+			current_acceleration *= SPRINT_MULTIPLIER
+
+	# Horizontal movement
+	var target_velocity: float = x_input * current_speed
+
+	var velocity_weight: float = delta * (
+		current_acceleration if x_input != 0 else friction
+	)
+
+	velocity.x = lerp(
+		velocity.x,
+		target_velocity,
+		clampf(velocity_weight, 0.0, 1.0)
+	)
+
+
+# ==========================================
+# GRAVITY
+# ==========================================
+
+func handle_gravity(delta: float) -> void:
+
 	if is_on_floor():
+
 		coyote_time_activated = false
 		gravity = lerp(gravity, 12.0, 12.0 * delta)
+
 	else:
+
+		# Start coyote timer when leaving ground
 		if CoyoteTimer.is_stopped() and !coyote_time_activated:
+
 			CoyoteTimer.start()
 			coyote_time_activated = true
-			
-		if Input.is_action_just_released("ui_up") or is_on_ceiling():
-			velocity.y *= 0.5
-			
-		gravity = lerp(gravity, max_gravity, 12.0 * delta)
-		
+
+		gravity = lerp(gravity, MAX_GRAVITY, 12.0 * delta)
+
+	# Cut jump when releasing jump
+	if Input.is_action_just_released("ui_up") and velocity.y < 0:
+		velocity.y *= 0.5
+
+	# Stop upward movement against ceiling
+	if is_on_ceiling() and velocity.y < 0:
+		velocity.y = 0
+
+	# Apply gravity
+	if !is_on_floor():
+		velocity.y += gravity * 60.0 * delta
+
+
+# ==========================================
+# JUMPING
+# ==========================================
+
+func handle_jump() -> void:
+
+	# Jump buffer
 	if Input.is_action_just_pressed("ui_up"):
-		if JumpBufferTimer.is_stopped():
-			JumpBufferTimer.start()
-	
-	if !JumpBufferTimer.is_stopped() and (!CoyoteTimer.is_stopped() or is_on_floor()):
+		JumpBufferTimer.start()
+
+	# Check if jump is available
+	var can_jump: bool = is_on_floor() or !CoyoteTimer.is_stopped()
+
+	if !JumpBufferTimer.is_stopped() and can_jump:
+
 		velocity.y = jump_height
+
 		JumpBufferTimer.stop()
 		CoyoteTimer.stop()
+
 		coyote_time_activated = true
-	
-	velocity.y += gravity
-	
-	move_and_slide()
+
+
+# ==========================================
+# ANIMATION
+# ==========================================
+
+func update_animation() -> void:
+
+	match state:
+
+		PlayerState.IDLE:
+			PlayerAnim.current_animation = "idle"
+
+		PlayerState.WALKING:
+			if legs_broken:
+				PlayerAnim.current_animation = "Crawl"
+			else:
+				PlayerAnim.current_animation = "walk"
+
+		PlayerState.SPRINTING:
+			PlayerAnim.current_animation = "walk"
