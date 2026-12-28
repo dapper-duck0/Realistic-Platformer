@@ -20,6 +20,7 @@ var state: PlayerState = PlayerState.IDLE
 @onready var CoyoteTimer: Timer = $CoyoteTimer
 @onready var JumpBufferTimer: Timer = $JumpBufferTimer
 @onready var Collision: CollisionShape2D = $CollisionShape2D
+@onready var Sprite: Sprite2D = $Sprite2D
 @onready var PlayerAnim: AnimationPlayer = $AnimationPlayer
 
 
@@ -66,7 +67,11 @@ func _input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("legsbreak") and !event.is_echo():
 		legs_broken = !legs_broken
-
+		
+		if legs_broken:
+			Collision.scale /= 2
+		else:
+			Collision.scale *= 2
 		print("Legs Broken: ", legs_broken)
 
 
@@ -148,7 +153,9 @@ func handle_movement(delta: float) -> void:
 	var velocity_weight: float = delta * (
 		current_acceleration if x_input != 0 else friction
 	)
-
+	
+	Sprite.flip_h = x_input < 0
+	
 	velocity.x = lerp(
 		velocity.x,
 		target_velocity,
