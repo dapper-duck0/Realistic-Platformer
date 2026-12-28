@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://duc4pvcw3l0nc"
+path="res://.godot/imported/2.mp3-bad1bef5786f39260f3fc7a86ff0061a.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/break leg narrator/2.mp3"
+dest_files=["res://.godot/imported/2.mp3-bad1bef5786f39260f3fc7a86ff0061a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
