@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var playerInput: CharacterBody2D
-
+@export var shadderAmount = 25
 var velocity = Vector2(-1, -1).normalized()
 const PIECE = preload("res://Assets/Sprites/YellowDot.png")
 const Mocking = preload("res://Assets/Sounds/Record (online-voice-recorder.com)(1)(1).mp3")
@@ -28,7 +28,7 @@ func vertexExplode():
 	var holder = parent.get_parent() 
 	var center = global_position
 
-	for i in 25:
+	for i in shadderAmount:
 		var piece = RigidBody2D.new()
 		piece.mass = 0.2
 		piece.collision_layer = 2
