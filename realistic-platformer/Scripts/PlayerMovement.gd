@@ -28,7 +28,7 @@ var state: PlayerState = PlayerState.IDLE
 # MOVEMENT SETTINGS
 # ==========================================
 
-@export var jump_height: float = -350.0
+@export var jump_height: float = -500.0 #-350
 
 var gravity: float = 9.0
 const MAX_GRAVITY: float = 13.0
