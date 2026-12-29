@@ -2,17 +2,28 @@
 
 [ext_resource type="Script" uid="uid://bdwawt762m80e" path="res://Scripts/MushroomMovement.gd" id="1_8utsm"]
 [ext_resource type="Texture2D" uid="uid://cqpxl0x7n06hk" path="res://Assets/Sprites/MushroomOfNOBROKENLEGS.png" id="2_nce2s"]
+[ext_resource type="Script" uid="uid://dvc2ocymgk2b0" path="res://Scripts/MushroomDetection.gd" id="3_nce2s"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tqg4s"]
-size = Vector2(34, 28)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1hew"]
+size = Vector2(46, 39)
 
-[node name="RigidBody2D" type="RigidBody2D" unique_id=2098573273]
-freeze_mode = 1
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsxle"]
+size = Vector2(34, 29)
+
+[node name="redMushroom" type="RigidBody2D" unique_id=658610905]
+gravity_scale = 0.0
 script = ExtResource("1_8utsm")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1832803305]
-position = Vector2(-5, 0)
-shape = SubResource("RectangleShape2D_tqg4s")
-
-[node name="MushroomOfNobrokenlegs" type="Sprite2D" parent="." unique_id=1918749378]
+[node name="MushroomOfNobrokenlegs" type="Sprite2D" parent="." unique_id=1629402801]
 texture = ExtResource("2_nce2s")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=960798378]
+script = ExtResource("3_nce2s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1482917747]
+position = Vector2(-5, -1.5)
+shape = SubResource("RectangleShape2D_r1hew")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=633058676]
+position = Vector2(-5, -0.5)
+shape = SubResource("RectangleShape2D_xsxle")

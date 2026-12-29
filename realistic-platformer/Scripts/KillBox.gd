@@ -1,6 +1,7 @@
 extends Area2D
 @export var Player: CharacterBody2D
 @export var Type: String
+@export var RespondLocation: Vector2
 
 func _ready():
 	body_entered.connect(_body_entered)
@@ -11,7 +12,7 @@ func _body_entered(body: Node2D):
 		return
 	if body == Player:
 		mocking_Death()
-	body.global_position = Vector2(0, 0)
+	body.global_position = RespondLocation
 	
 func mocking_Death():
 	var audio_bank = [
