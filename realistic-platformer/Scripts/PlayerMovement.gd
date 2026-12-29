@@ -29,6 +29,7 @@ var state: PlayerState = PlayerState.IDLE
 # ==========================================
 
 @export var jump_height: float = -500.0 #-350
+@export var max_fall_hieght = 50
 
 var dead = false
 var gravity: float = 9.0
@@ -170,6 +171,7 @@ func handle_movement(delta: float) -> void:
 			if not out_of_statima:
 				current_speed *= SPRINT_MULTIPLIER
 				current_acceleration *= SPRINT_MULTIPLIER
+				max_fall_hieght += 25 # trying to make it so that sprinting makes you fall farther without breaking legs
 	if legs_broken:
 		current_speed /= SPRINT_MULTIPLIER
 		current_acceleration /= SPRINT_MULTIPLIER
@@ -208,6 +210,8 @@ func handle_stamina() -> void:
 			stamina += 1
 	StatamaBar.value = stamina
 
+
+
 func handle_gravity(delta: float) -> void:
 	if is_on_floor():
 		coyote_time_activated = false
@@ -216,7 +220,7 @@ func handle_gravity(delta: float) -> void:
 			ending_y = position.y
 			jumping = false
 			print(ending_y - starting_y)
-			if ending_y - starting_y > 50:
+			if ending_y - starting_y > max_fall_hieght: #by default maxFallHieght is 50
 				break_legs()
 
 	else:
