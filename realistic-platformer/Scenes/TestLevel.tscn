@@ -74,10 +74,6 @@ tile_set = SubResource("TileSet_uy78q")
 
 [node name="Player" parent="." unique_id=120146716 instance=ExtResource("2_5ms4e")]
 position = Vector2(214, 586)
-jump_height = -500.0
-max_speed = 200.0
-acceleration = 50.0
-friction = 50.0
 
 [node name="Trophy" type="Sprite2D" parent="." unique_id=1357392731]
 position = Vector2(2774, 395)

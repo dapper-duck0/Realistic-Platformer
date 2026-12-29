@@ -228,6 +228,10 @@ func handle_gravity(delta: float) -> void:
 # JUMPING
 # ==========================================
 
+func delayed_action() -> void:
+	await get_tree().create_timer(1.0).timeout
+	PlayerAnim.current_animation = "Falling"
+
 func handle_jump() -> void:
 
 	# Jump buffer
@@ -245,7 +249,8 @@ func handle_jump() -> void:
 		CoyoteTimer.stop()
 
 		coyote_time_activated = true
-		jumping = true
+		PlayerAnim.current_animation = "Jump"
+		
 # ==========================================
 # ANIMATION
 # ==========================================
@@ -267,9 +272,7 @@ func narrator_yelling():
 	audio.play() #hope you don't mind i put this function here, so the narrator mocks you for breaking your legs
 
 func update_animation() -> void:
-	if jumping:
-		PlayerAnim.current_animation = "Jump"
-	elif is_on_floor() and not jumping:
+	if is_on_floor() and not jumping and PlayerAnim.current_animation != "Jump":
 		match state:	
 			PlayerState.IDLE:
 				if legs_broken:
@@ -289,6 +292,6 @@ func update_animation() -> void:
 					PlayerAnim.current_animation = "Run"
 				else:	
 					PlayerAnim.current_animation = "RunWalk"
-	else:
+	elif PlayerAnim.current_animation != "Jump":
 			PlayerAnim.current_animation = "Falling"
 	
