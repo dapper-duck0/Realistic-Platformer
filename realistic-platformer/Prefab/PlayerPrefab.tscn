@@ -138,6 +138,7 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=2025709935]
+scale = Vector2(2, 2)
 script = ExtResource("1_wuoir")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=929970717]
@@ -199,6 +200,7 @@ target_position = Vector2(2, 0)
 hit_from_inside = true
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=1814233800]
+position = Vector2(117, -73)
 position_smoothing_enabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=698341776]
