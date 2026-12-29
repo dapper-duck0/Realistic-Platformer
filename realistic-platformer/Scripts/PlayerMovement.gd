@@ -30,6 +30,7 @@ var state: PlayerState = PlayerState.IDLE
 
 @export var jump_height: float = -500.0 #-350
 
+var dead = false
 var gravity: float = 9.0
 var stamina: float = 100.0
 var starting_y: float
@@ -69,10 +70,19 @@ func _ready() -> void:
 # INPUT
 # ==========================================
 
+
+func update_death():
+	print("I am Dead")
+	dead = true
+
 func break_legs() -> void:
 	legs_broken = !legs_broken
 		
-	if legs_broken:
+	if dead:
+		pass
+		#update state to dead
+		#prob just make dead unable to move, and change img to the dead one
+	elif legs_broken:
 		jump_height += 30
 		Collision.scale /= 2
 		narrator_yelling()
@@ -280,7 +290,7 @@ func narrator_yelling():
 	audio.volume_db = +8
 	audio.finished.connect(audio.queue_free)
 	add_child(audio)
-	audio.play() #hope you don't mind i put this function here, so the narrator mocks you for breaking your legs
+	SoundMangement.play(audio) #hope you don't mind i put this function here, so the narrator mocks you for breaking your legs
 
 func update_animation() -> void:
 	if is_on_floor() and not jumping and PlayerAnim.current_animation != "Jump":

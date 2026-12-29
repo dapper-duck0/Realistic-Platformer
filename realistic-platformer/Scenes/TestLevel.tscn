@@ -94,7 +94,7 @@ Type = "Pit"
 RespondLocation = Vector2(214, 586)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=268290837]
-position = Vector2(1150, 981)
+position = Vector2(1149, 1110)
 shape = SubResource("RectangleShape2D_rdb2v")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=598333823 node_paths=PackedStringArray("Player")]
@@ -105,7 +105,7 @@ Type = "Pit"
 RespondLocation = Vector2(214, 586)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=228794643]
-position = Vector2(108, -7)
+position = Vector2(104, 0)
 shape = SubResource("RectangleShape2D_oy2kj")
 
 [node name="Area2D3" type="Area2D" parent="." unique_id=700336567 node_paths=PackedStringArray("Player")]

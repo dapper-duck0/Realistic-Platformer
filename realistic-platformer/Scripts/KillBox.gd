@@ -11,6 +11,7 @@ func _body_entered(body: Node2D):
 	if body is TileMapLayer:
 		return
 	if body == Player:
+		body.update_death()
 		await mocking_Death()
 	get_tree().reload_current_scene()
 	
@@ -27,5 +28,5 @@ func mocking_Death():
 	audio.volume_db = +8
 	audio.finished.connect(audio.queue_free)
 	add_child(audio)
-	audio.play()
+	SoundMangement.play_after_current(audio)
 	await audio.finished

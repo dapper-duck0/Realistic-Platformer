@@ -14,6 +14,10 @@ config/name="Realistic Platformer"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SoundMangement="*uid://b03htvqly6d5n"
+
 [display]
 
 window/stretch/mode="canvas_items"
