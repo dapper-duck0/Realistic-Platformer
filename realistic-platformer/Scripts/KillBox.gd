@@ -1,0 +1,29 @@
+extends Area2D
+@export var Player: CharacterBody2D
+@export var Type: String
+
+func _ready():
+	body_entered.connect(_body_entered)
+
+func _body_entered(body: Node2D):
+	print(body, " / ", Player)
+	if body is TileMapLayer:
+		return
+	if body == Player:
+		mocking_Death()
+	body.global_position = Vector2(0, 0)
+	
+func mocking_Death():
+	var audio_bank = [
+		preload("res://Assets/Sounds/DeathSounds/1.mp3")
+	]
+	if Type == "Pit":
+		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/2.mp3"))
+		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/3.mp3"))
+		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/4.mp3"))
+	var audio = AudioStreamPlayer.new()
+	audio.stream = audio_bank.pick_random()
+	audio.volume_db = +8
+	audio.finished.connect(audio.queue_free)
+	add_child(audio)
+	audio.play()

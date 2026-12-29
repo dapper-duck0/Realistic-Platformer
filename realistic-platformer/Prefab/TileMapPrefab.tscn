@@ -1,0 +1,50 @@
+[gd_scene format=4 uid="uid://bfqns0jetugfp"]
+
+[ext_resource type="Texture2D" uid="uid://smqeewk6cnut" path="res://Assets/Sprites/walls-floors/Updated TileMap.png" id="1_kvth8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_062b8"]
+texture = ExtResource("1_kvth8")
+texture_region_size = Vector2i(100, 100)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(41, 50, -50, 50, -50, 26.039124, 50, 25.99054, 50, 50, 41, 50)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, 26.079515, 50, 26, 50, 50, -50, 50)
+4:0/0 = 0
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -38, 34, -34, 34, -50, -50, -50)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, 1, -50, 18, 30, 15, 30, 1)
+6:0/0/physics_layer_0/polygon_1/points = PackedVector2Array(-42, -37, 31, -34, 31, -50, -42, -50)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -20, -50, -6, 30, -6, 30, -20)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, 26.446352, -23.260044, 26.446352, -21, -14, 0, -18, 28, -14, 26.764984, 26.764982, 50, 26.764984, 50, 50, -50, 50)
+9:0/0 = 0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-22, -23, 20, -20, 20, 5, 50, 5, 50, 36, -22, 33)
+11:0/0 = 0
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, 5, 50, 5, 50, 36, -50, 39)
+12:0/0 = 0
+12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, 5, -25, 5, -22, -24, 14, -23, 20, 36, -50, 36)
+13:0/0 = 0
+13:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(9.89223, 26.259373, 50, 26.020866, 50, 50, 9.892231, 50)
+14:0/0 = 0
+14:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, 26.079515, -17.086578, 25.899658, -17.086578, 50, -50, 50)
+15:0/0 = 0
+15:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, 25.99054, 50, 26.039124, 50, 50, -50, 50)
+10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, 5, 50, 5, 50, 36, -50, 36)
+16:0/0 = 0
+16:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -50, -13, -50, -13, 50, -50, 50)
+17:0/0 = 0
+17:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(12, -50, 12, 50, 50, 50, 50, -50)
+
+[sub_resource type="TileSet" id="TileSet_uy78q"]
+tile_size = Vector2i(100, 100)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_062b8")
+
+[node name="TileMapLayer" type="TileMapLayer" unique_id=1236142613]
+tile_map_data = PackedByteArray("AAAAAAYAAAACAAAAAAABAAYAAAACAAAAAAACAAYAAAACAAAAAAADAAYAAAACAAAAAAAEAAYAAAACAAAAAAAFAAYAAAAPAAAAAAAGAAYAAAACAAAAAAAHAAYAAAACAAAAAAAIAAYAAAADAAAAAAAJAAYAAAADAAAAAAAKAAYAAAAOAAAAAAALAAYAAAAAAAAAAAAMAAYAAAANAAAAAAANAAYAAAADAAAAAAAOAAYAAAACAAAAAAAPAAYAAAAPAAAAAAAPAAUAAAAGAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAFAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAQAAYAAAAEAAAAAAAQAAUAAAAEAAAAAAARAAUAAAAEAAAAAAARAAYAAAAEAAAAAAAQAAQAAAAHAAAAAAARAAQAAAAGAAAAAAASAAYAAAAAAAAAAAASAAUAAAAAAAAAAAASAAQAAAAAAAAAAAATAAYAAAANAAAAAAAUAAYAAAADAAAAAAAVAAYAAAADAAAAAAAWAAYAAAAPAAAAAAATAAUAAAABAAAAAAATAAQAAAABAAAAAAAUAAQAAAABAAAAAAAUAAUAAAABAAAAAAAVAAUAAAAAAAAAAAAVAAQAAAAAAAAAAAAWAAUAAAAFAAAAAAAWAAQAAAAAAAAAAAAXAAYAAAAIAAAAAAAXAAUAAAAAAAAAAAAXAAQAAAAAAAAAAAAYAAYAAAACAAAAAAAZAAYAAAACAAAAAAAYAAQAAAAJAAAAAAAYAAUAAAAAAAAAAAAZAAUAAAAAAAAAAAAZAAQAAAALAAAAAAAaAAQAAAALAAAAAAAbAAQAAAALAAAAAAAcAAQAAAAMAAAAAAAaAAUAAAAAAAAAAAAaAAYAAAACAAAAAAAbAAYAAAACAAAAAAAbAAUAAAAAAAAAAAAcAAUAAAAAAAAAAAAcAAYAAAACAAAAAAA=")
+tile_set = SubResource("TileSet_uy78q")
