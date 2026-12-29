@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmongmi7esypk"]
 
 [ext_resource type="Script" uid="uid://cg55nf05okxd8" path="res://Scripts/PlayerMovement.gd" id="1_wuoir"]
-[ext_resource type="Texture2D" uid="uid://bn23tjm1fno4f" path="res://Assets/Sprites/mOVEMAN.png" id="2_wuoir"]
+[ext_resource type="Texture2D" uid="uid://bym7ahijgii4l" path="res://Assets/Sprites/Animatiolb.png" id="2_wuoir"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jhxb0"]
 
@@ -23,6 +23,24 @@ tracks/0/keys = {
 "values": [Rect2(432, 28, 40, 44.56701), Rect2(532, 28, 40, 44.56701), Rect2(632, 28, 40, 44.56701), Rect2(732, 28, 40, 44.56701), Rect2(832, 28, 44, 44.56701)]
 }
 
+[sub_resource type="Animation" id="Animation_1dsue"]
+resource_name = "Falling"
+length = 0.42858573344498874
+loop_mode = 1
+step = 0.14285715
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14833331, 0.28563356, 0.44009635),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(1620, 24, 49.489563, 44.56701), Rect2(1720, 24, 49.489563, 44.56701), Rect2(1824, 24, 49.489563, 44.56701), Rect2(1920, 24, 49.489563, 44.56701)]
+}
+
 [sub_resource type="Animation" id="Animation_2yvt5"]
 resource_name = "IdleCrawl"
 loop_mode = 2
@@ -38,6 +56,24 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [Rect2(432, 28, 41.489563, 44.56701), Rect2(532, 28, 41.489563, 44.56701)]
+}
+
+[sub_resource type="Animation" id="Animation_oso8j"]
+resource_name = "Jump"
+length = 0.8571571811750531
+loop_mode = 1
+step = 0.14285715
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14097793, 0.8862045),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Rect2(1324, 20, 49.489563, 44.56701), Rect2(1424, 24, 49.489563, 44.56701), Rect2(1424, 24, 49.489563, 44.56701)]
 }
 
 [sub_resource type="Animation" id="Animation_tcp37"]
@@ -129,7 +165,9 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_80o3c"]
 _data = {
 &"Crawl": SubResource("Animation_wuoir"),
+&"Falling": SubResource("Animation_1dsue"),
 &"IdleCrawl": SubResource("Animation_2yvt5"),
+&"Jump": SubResource("Animation_oso8j"),
 &"RESET": SubResource("Animation_tcp37"),
 &"Run": SubResource("Animation_8uh25"),
 &"RunWalk": SubResource("Animation_4i0xh"),
@@ -140,6 +178,10 @@ _data = {
 [node name="Player" type="CharacterBody2D" unique_id=2025709935]
 scale = Vector2(2, 2)
 script = ExtResource("1_wuoir")
+jump_height = null
+max_speed = null
+acceleration = null
+friction = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=929970717]
 position = Vector2(-1, 1)

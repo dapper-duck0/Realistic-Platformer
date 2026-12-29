@@ -7,7 +7,7 @@ extends CharacterBody2D
 enum PlayerState {
 	IDLE,
 	WALKING,
-	SPRINTING
+	SPRINTING,
 }
 
 var state: PlayerState = PlayerState.IDLE
@@ -51,8 +51,9 @@ var x_input: float = 0.0
 
 # Legs broken check
 var legs_broken: bool = false
-
+var falling: bool = false
 var out_of_statima: bool = false
+var jumping: bool = false
 
 # ==========================================
 # READY
@@ -118,7 +119,7 @@ func _physics_process(delta: float) -> void:
 func update_state() -> void:
 
 	var new_state: PlayerState
-
+	
 	if Input.is_action_pressed("sprint") and x_input != 0 and not out_of_statima:
 		new_state = PlayerState.SPRINTING
 
@@ -131,7 +132,7 @@ func update_state() -> void:
 	# Only update when the state actually changes
 	if state != new_state:
 		change_state(new_state)
-
+	
 
 func change_state(new_state: PlayerState) -> void:
 
@@ -227,6 +228,10 @@ func handle_gravity(delta: float) -> void:
 # JUMPING
 # ==========================================
 
+func delayed_jump_bool() -> void:
+	await get_tree().create_timer(0.2).timeout
+	jumping = false
+
 func handle_jump() -> void:
 
 	# Jump buffer
@@ -237,15 +242,16 @@ func handle_jump() -> void:
 	var can_jump: bool = is_on_floor() or !CoyoteTimer.is_stopped()
 
 	if !JumpBufferTimer.is_stopped() and can_jump:
-
+		
 		velocity.y = jump_height
 
 		JumpBufferTimer.stop()
 		CoyoteTimer.stop()
 
 		coyote_time_activated = true
-
-
+		jumping = true
+		delayed_jump_bool()
+		
 # ==========================================
 # ANIMATION
 # ==========================================
@@ -267,23 +273,27 @@ func narrator_yelling():
 	audio.play() #hope you don't mind i put this function here, so the narrator mocks you for breaking your legs
 
 func update_animation() -> void:
+	if jumping:
+		PlayerAnim.current_animation = "Jump"
+	elif is_on_floor():
+		match state:	
+			PlayerState.IDLE:
+				if legs_broken:
+					PlayerAnim.current_animation = "IdleCrawl"
+				else:	
+					PlayerAnim.current_animation = "idle"
 
-	match state:
+			PlayerState.WALKING:
+				if legs_broken:
+					PlayerAnim.current_animation = "Crawl"
+				else:
+					PlayerAnim.current_animation = "walk"
 
-		PlayerState.IDLE:
-			if legs_broken:
-				PlayerAnim.current_animation = "IdleCrawl"
-			else:	
-				PlayerAnim.current_animation = "idle"
-
-		PlayerState.WALKING:
-			if legs_broken:
-				PlayerAnim.current_animation = "Crawl"
-			else:
-				PlayerAnim.current_animation = "walk"
-
-		PlayerState.SPRINTING:
-			if legs_broken:
-				PlayerAnim.current_animation = "Run"
-			else:	
-				PlayerAnim.current_animation = "RunWalk"
+			PlayerState.SPRINTING:
+				if legs_broken:
+					PlayerAnim.current_animation = "Run"
+				else:	
+					PlayerAnim.current_animation = "RunWalk"
+	else:
+			PlayerAnim.current_animation = "Falling"
+	
