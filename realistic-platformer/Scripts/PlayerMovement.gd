@@ -71,6 +71,7 @@ func _input(event: InputEvent) -> void:
 		if legs_broken:
 			jump_height += 30
 			Collision.scale /= 2
+			narrator_yelling()
 		else:
 			Collision.scale *= 2
 			jump_height -= 30
@@ -228,6 +229,22 @@ func handle_jump() -> void:
 # ==========================================
 # ANIMATION
 # ==========================================
+
+func narrator_yelling():
+	var audio_bank = [
+		preload("res://Assets/Sounds/break leg narrator/1.mp3"),
+		preload("res://Assets/Sounds/break leg narrator/2.mp3"),
+		preload("res://Assets/Sounds/break leg narrator/3.mp3"),
+		preload("res://Assets/Sounds/break leg narrator/4.mp3"),
+		preload("res://Assets/Sounds/break leg narrator/5.mp3"),
+		preload("res://Assets/Sounds/break leg narrator/6.mp3")
+	]
+	var audio = AudioStreamPlayer.new()
+	audio.stream = audio_bank.pick_random()
+	audio.volume_db = +8
+	audio.finished.connect(audio.queue_free)
+	add_child(audio)
+	audio.play() #hope you don't mind i put this function here, so the narrator mocks you for breaking your legs
 
 func update_animation() -> void:
 
