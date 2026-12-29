@@ -205,3 +205,11 @@ position_smoothing_enabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=698341776]
 libraries/ = SubResource("AnimationLibrary_80o3c")
+
+[node name="StatamaBar" type="ProgressBar" parent="." unique_id=656714260]
+offset_left = -17.0
+offset_top = -26.0
+offset_right = 14.0
+offset_bottom = -22.0
+rounded = true
+show_percentage = false

@@ -22,6 +22,7 @@ var state: PlayerState = PlayerState.IDLE
 @onready var Collision: CollisionShape2D = $CollisionShape2D
 @onready var Sprite: Sprite2D = $Sprite2D
 @onready var PlayerAnim: AnimationPlayer = $AnimationPlayer
+@onready var StatamaBar: ProgressBar = $StatamaBar
 
 
 # ==========================================
@@ -31,6 +32,7 @@ var state: PlayerState = PlayerState.IDLE
 @export var jump_height: float = -500.0 #-350
 
 var gravity: float = 9.0
+var stamina: float = 100.0
 const MAX_GRAVITY: float = 13.0
 
 @export var max_speed: float = 200.0
@@ -50,6 +52,7 @@ var x_input: float = 0.0
 # Legs broken check
 var legs_broken: bool = false
 
+var out_of_statima: bool = false
 
 # ==========================================
 # READY
@@ -98,13 +101,16 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jumping
 	handle_jump()
-
+	
+	# Handle statima bar
+	handle_stamina()
+	
 	# Update animation
 	update_animation()
 
 	move_and_slide()
 
-
+	
 # ==========================================
 # STATE MANAGEMENT
 # ==========================================
@@ -113,7 +119,7 @@ func update_state() -> void:
 
 	var new_state: PlayerState
 
-	if Input.is_action_pressed("sprint") and x_input != 0:
+	if Input.is_action_pressed("sprint") and x_input != 0 and not out_of_statima:
 		new_state = PlayerState.SPRINTING
 
 	elif x_input != 0:
@@ -145,10 +151,10 @@ func handle_movement(delta: float) -> void:
 
 	# Modify stats based on state
 	match state:
-
 		PlayerState.SPRINTING:
-			current_speed *= SPRINT_MULTIPLIER
-			current_acceleration *= SPRINT_MULTIPLIER
+			if not out_of_statima:
+				current_speed *= SPRINT_MULTIPLIER
+				current_acceleration *= SPRINT_MULTIPLIER
 	if legs_broken:
 		current_speed /= SPRINT_MULTIPLIER
 		current_acceleration /= SPRINT_MULTIPLIER
@@ -172,6 +178,20 @@ func handle_movement(delta: float) -> void:
 # ==========================================
 # GRAVITY
 # ==========================================
+
+func handle_stamina() -> void:
+	if out_of_statima:
+		stamina += 0.4
+		if stamina >= 100:
+			out_of_statima = false
+	elif state == PlayerState.SPRINTING:
+		stamina -= 1
+		if stamina <= 0:
+			out_of_statima = true
+	else:	
+		if stamina < 100:
+			stamina += 1
+	StatamaBar.value = stamina
 
 func handle_gravity(delta: float) -> void:
 
