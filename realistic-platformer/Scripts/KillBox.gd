@@ -11,8 +11,8 @@ func _body_entered(body: Node2D):
 	if body is TileMapLayer:
 		return
 	if body == Player:
-		mocking_Death()
-	body.global_position = RespondLocation
+		await mocking_Death()
+	get_tree().reload_current_scene()
 	
 func mocking_Death():
 	var audio_bank = [
@@ -28,3 +28,4 @@ func mocking_Death():
 	audio.finished.connect(audio.queue_free)
 	add_child(audio)
 	audio.play()
+	await audio.finished
