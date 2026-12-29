@@ -197,7 +197,7 @@ func handle_stamina() -> void:
 func handle_gravity(delta: float) -> void:
 
 	if is_on_floor():
-
+		jumping = false
 		coyote_time_activated = false
 		gravity = lerp(gravity, 12.0, 12.0 * delta)
 
@@ -228,10 +228,6 @@ func handle_gravity(delta: float) -> void:
 # JUMPING
 # ==========================================
 
-func delayed_jump_bool() -> void:
-	await get_tree().create_timer(0.2).timeout
-	jumping = false
-
 func handle_jump() -> void:
 
 	# Jump buffer
@@ -250,8 +246,6 @@ func handle_jump() -> void:
 
 		coyote_time_activated = true
 		jumping = true
-		delayed_jump_bool()
-		
 # ==========================================
 # ANIMATION
 # ==========================================
@@ -275,7 +269,7 @@ func narrator_yelling():
 func update_animation() -> void:
 	if jumping:
 		PlayerAnim.current_animation = "Jump"
-	elif is_on_floor():
+	elif is_on_floor() and not jumping:
 		match state:	
 			PlayerState.IDLE:
 				if legs_broken:
@@ -284,6 +278,7 @@ func update_animation() -> void:
 					PlayerAnim.current_animation = "idle"
 
 			PlayerState.WALKING:
+				print("walk")
 				if legs_broken:
 					PlayerAnim.current_animation = "Crawl"
 				else:
