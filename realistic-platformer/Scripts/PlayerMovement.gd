@@ -24,7 +24,6 @@ var state: PlayerState = PlayerState.IDLE
 @onready var PlayerAnim: AnimationPlayer = $AnimationPlayer
 @onready var StatamaBar: ProgressBar = $StatamaBar
 
-
 # ==========================================
 # MOVEMENT SETTINGS
 # ==========================================
@@ -33,6 +32,9 @@ var state: PlayerState = PlayerState.IDLE
 
 var gravity: float = 9.0
 var stamina: float = 100.0
+var starting_y: float
+var ending_y: float
+
 const MAX_GRAVITY: float = 13.0
 
 @export var max_speed: float = 200.0
@@ -60,28 +62,30 @@ var jumping: bool = false
 # ==========================================
 
 func _ready() -> void:
-	pass
-
+	starting_y = position.y
+	ending_y = position.y
 
 # ==========================================
 # INPUT
 # ==========================================
 
+func break_legs() -> void:
+	legs_broken = !legs_broken
+		
+	if legs_broken:
+		jump_height += 30
+		Collision.scale /= 2
+		narrator_yelling()
+	else:
+		Collision.scale *= 2
+		jump_height -= 30
+	print("Legs Broken: ", legs_broken)
+	
+
 func _input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("legsbreak") and !event.is_echo():
-		legs_broken = !legs_broken
-		
-		if legs_broken:
-			jump_height += 30
-			Collision.scale /= 2
-			narrator_yelling()
-		else:
-			Collision.scale *= 2
-			jump_height -= 30
-		print("Legs Broken: ", legs_broken)
-
-
+		break_legs()
 # ==========================================
 # PHYSICS
 # ==========================================
@@ -195,11 +199,15 @@ func handle_stamina() -> void:
 	StatamaBar.value = stamina
 
 func handle_gravity(delta: float) -> void:
-
 	if is_on_floor():
-		jumping = false
 		coyote_time_activated = false
 		gravity = lerp(gravity, 12.0, 12.0 * delta)
+		if jumping == true:
+			ending_y = position.y
+			jumping = false
+			print(ending_y - starting_y)
+			if ending_y - starting_y > 50:
+				break_legs()
 
 	else:
 
@@ -244,12 +252,15 @@ func handle_jump() -> void:
 	if !JumpBufferTimer.is_stopped() and can_jump:
 		
 		velocity.y = jump_height
-
+		starting_y = position.y
+		
 		JumpBufferTimer.stop()
 		CoyoteTimer.stop()
 
 		coyote_time_activated = true
 		PlayerAnim.current_animation = "Jump"
+		jumping = true
+		
 		
 # ==========================================
 # ANIMATION
