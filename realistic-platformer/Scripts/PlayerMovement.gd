@@ -98,7 +98,7 @@ func heal_legs() -> void:
 	legs_broken = false
 	Collision.scale *= 2
 	jump_height -= 30
-	print("Legs Healed: ", legs_broken)
+	SoundManager.play("res://Assets/Sounds/PlayerSounds/Heal.mp3")
 	
 	
 func break_legs() -> void:

@@ -14,7 +14,7 @@ func _body_entered(body: Node2D):
 		SoundManager.stop_all()
 		body.update_death()
 		mocking_Death()
-		await get_tree().create_timer(2.0).timeout
+		await get_tree().create_timer(4.0).timeout
 		get_tree().reload_current_scene.call_deferred()
 	
 func mocking_Death():
@@ -31,8 +31,8 @@ func mocking_Death():
 		audio_bank.append("res://Assets/Sounds/DeathSounds/2.mp3")
 	if Type == "Saw":
 		audio_bank.remove_at(0)
-		audio_bank.append("res://Assets/Sounds/DeathSounds/3.mp3")
-		audio_bank.append("res://Assets/Sounds/DeathSounds/2.mp3")
+		audio_bank.append("res://Assets/Sounds/sawDeath/saw1.mp3")
+		audio_bank.append("res://Assets/Sounds/sawDeath/saw2.mp3")
 	if Type == "Shroom":
 		pass
 	SoundManager.play(audio_bank.pick_random())

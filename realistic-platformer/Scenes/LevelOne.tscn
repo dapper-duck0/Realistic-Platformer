@@ -119,4 +119,12 @@ offset_right = 1307.0
 offset_bottom = 288.0
 text = "RED mushrooms heal you"
 
+[node name="Label5" type="Label" parent="." unique_id=446402273]
+offset_left = 1806.0
+offset_top = 508.0
+offset_right = 2114.0
+offset_bottom = 531.0
+text = "This is the trophies to beat the game. 
+              You can't get it YET"
+
 [editable path="Door2"]
