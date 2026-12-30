@@ -48,3 +48,13 @@ func updateState():
 		get_parent().texture = states[currentState]
 		if currentState == states.size() - 1:
 			set_body_on(false)
+
+func _ready():
+	body_exited.connect(_on_body_exited)
+
+func _on_body_exited(body: Node2D):
+	if body == owner or owner.is_ancestor_of(body):
+		return
+	if body is TileMapLayer or body is TileMap:
+		return
+	updateState()
