@@ -9,7 +9,7 @@ func _ready():
 	body_entered.connect(_body_entered)
 
 func _body_entered(body: Node2D):
-	if body == Player:
+	if body == Player and body.legs_broken:
 		powerUp(body)
 
 func powerUp(player: Node2D):
