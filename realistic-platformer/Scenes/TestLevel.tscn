@@ -87,9 +87,6 @@ tile_set = SubResource("TileSet_uy78q")
 [node name="Door" parent="." unique_id=280248410 instance=ExtResource("2_h2ngc")]
 position = Vector2(1051, 289.00003)
 
-[node name="Area2D" parent="Door" index="0" unique_id=510807467 node_paths=PackedStringArray("player")]
-player = NodePath("../../Player")
-
 [node name="Trophy" type="Sprite2D" parent="." unique_id=1357392731]
 position = Vector2(2774, 395)
 texture = ExtResource("3_ujyaq")
