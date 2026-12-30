@@ -6,16 +6,16 @@ extends Area2D
 func _ready():
 	body_entered.connect(_body_entered)
 
+
 func _body_entered(body: Node2D):
-	print(body, " / ", Player)
-	if body is TileMapLayer:
+	if body.name != "Player":
 		return
-	if body.name == "Player":
+	if body.dead == false:
 		SoundManager.stop_all()
 		body.update_death()
 		mocking_Death()
 		await get_tree().create_timer(2.0).timeout
-	get_tree().reload_current_scene()
+		get_tree().reload_current_scene.call_deferred()
 	
 func mocking_Death():
 	var audio_bank = [
@@ -33,4 +33,6 @@ func mocking_Death():
 		audio_bank.remove_at(0)
 		audio_bank.append("res://Assets/Sounds/DeathSounds/3.mp3")
 		audio_bank.append("res://Assets/Sounds/DeathSounds/2.mp3")
+	if Type == "Shroom":
+		pass
 	SoundManager.play(audio_bank.pick_random())

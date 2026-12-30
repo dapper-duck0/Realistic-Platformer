@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dnrvcypyu1djb"]
+
+[ext_resource type="Script" uid="uid://bdwawt762m80e" path="res://Scripts/MushroomMovement.gd" id="1_s8fn2"]
+[ext_resource type="Texture2D" uid="uid://dvlooaip3y6ij" path="res://Assets/Sprites/ReverseControllsMusroom.png" id="2_yhxdj"]
+[ext_resource type="Script" uid="uid://df74d80igakv4" path="res://Scripts/KillBox.gd" id="3_jtjeh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1hew"]
+size = Vector2(36, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsxle"]
+size = Vector2(34, 29)
+
+[node name="BlueMushroom" type="RigidBody2D" unique_id=658610905]
+gravity_scale = 0.0
+script = ExtResource("1_s8fn2")
+
+[node name="ReverseControllsMusroom" type="Sprite2D" parent="." unique_id=245209979]
+position = Vector2(1, 0)
+texture = ExtResource("2_yhxdj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=960798378]
+script = ExtResource("3_jtjeh")
+Type = "Shroom"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1482917747]
+position = Vector2(-4, -1)
+shape = SubResource("RectangleShape2D_r1hew")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=633058676]
+position = Vector2(-4, -1)
+shape = SubResource("RectangleShape2D_xsxle")
