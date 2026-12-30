@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://g7cu46e2vi3e"]
+
+[ext_resource type="Texture2D" uid="uid://cgyfh04s8wxk6" path="res://Assets/Sprites/Door.png" id="1_e2paf"]
+[ext_resource type="Script" uid="uid://yvpts123wf0o" path="res://Scripts/DoorNextLevel.gd" id="2_c7pof"]
+[ext_resource type="Texture2D" uid="uid://ci8eikcf3c2gt" path="res://Assets/UI/ShowButtonE.png" id="3_66qrt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2ngc"]
+size = Vector2(89.39386, 190.32256)
+
+[node name="Door" type="Sprite2D" unique_id=280248410]
+scale = Vector2(0.66, 0.62)
+texture = ExtResource("1_e2paf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=510807467 node_paths=PackedStringArray("player")]
+script = ExtResource("2_c7pof")
+player = NodePath("")
+img = ExtResource("3_66qrt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=949475514]
+position = Vector2(0.75756836, 3.2257385)
+scale = Vector2(0.9999999, 0.9999998)
+shape = SubResource("RectangleShape2D_h2ngc")
+
+[node name="Node2D" type="Node2D" parent="Area2D" unique_id=1556431686]
+
+[node name="ShowButtonE" type="Sprite2D" parent="Area2D/Node2D" unique_id=358194354]
+visible = false
+position = Vector2(0, -129.03232)
+scale = Vector2(0.9999999, 0.9999998)
+texture = ExtResource("3_66qrt")
