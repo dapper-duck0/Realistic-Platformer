@@ -29,7 +29,7 @@ var state: PlayerState = PlayerState.IDLE
 # ==========================================
 
 @export var jump_height: float = -500.0 #-350
-@export var max_fall_hieght = 50
+@export var max_fall_hieght = 200
 
 var dead = false
 var gravity: float = 9.0
@@ -58,6 +58,7 @@ var legs_broken: bool = false
 var falling: bool = false
 var out_of_statima: bool = false
 var jumping: bool = false
+var was_in_air: bool = false
 
 # ==========================================
 # READY
@@ -76,27 +77,34 @@ func update_death():
 	print("I am Dead")
 	dead = true
 
+func heal_legs() -> void:
+	legs_broken = false
+	Collision.scale *= 2
+	jump_height -= 30
+	print("Legs Healed: ", legs_broken)
+	
+
 func break_legs() -> void:
-	legs_broken = !legs_broken
+	legs_broken = true
 		
 	if dead:
 		pass
 		#update state to dead
 		#prob just make dead unable to move, and change img to the dead one
-	elif legs_broken:
-		jump_height += 30
-		Collision.scale /= 2
-		narrator_yelling()
-	else:
-		Collision.scale *= 2
-		jump_height -= 30
+	jump_height += 30
+	Collision.scale /= 2
+	narrator_yelling()
 	print("Legs Broken: ", legs_broken)
 	
 
 func _input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("legsbreak") and !event.is_echo():
-		break_legs()
+		if legs_broken:
+			heal_legs()
+		else:
+			break_legs()
+			
 # ==========================================
 # PHYSICS
 # ==========================================
@@ -125,8 +133,8 @@ func _physics_process(delta: float) -> void:
 	update_animation()
 
 	move_and_slide()
-
 	
+	check_fall_damage()
 # ==========================================
 # STATE MANAGEMENT
 # ==========================================
@@ -135,14 +143,16 @@ func update_state() -> void:
 
 	var new_state: PlayerState
 	
-	if Input.is_action_pressed("sprint") and x_input != 0 and not out_of_statima:
+	if Input.is_action_pressed("sprint") and not out_of_statima:
 		new_state = PlayerState.SPRINTING
+		max_fall_hieght = 400
 
 	elif x_input != 0:
 		new_state = PlayerState.WALKING
-
+		max_fall_hieght = 200
 	else:
 		new_state = PlayerState.IDLE
+		max_fall_hieght = 200
 
 	# Only update when the state actually changes
 	if state != new_state:
@@ -171,7 +181,7 @@ func handle_movement(delta: float) -> void:
 			if not out_of_statima:
 				current_speed *= SPRINT_MULTIPLIER
 				current_acceleration *= SPRINT_MULTIPLIER
-				max_fall_hieght += 25 # trying to make it so that sprinting makes you fall farther without breaking legs
+				
 	if legs_broken:
 		current_speed /= SPRINT_MULTIPLIER
 		current_acceleration /= SPRINT_MULTIPLIER
@@ -196,6 +206,24 @@ func handle_movement(delta: float) -> void:
 # GRAVITY
 # ==========================================
 
+func check_fall_damage():
+	if not is_on_floor():
+		if starting_y > global_position.y:	
+			starting_y = global_position.y
+		if not was_in_air:
+			was_in_air = true
+			
+
+	else:
+		if was_in_air:
+			print("Hit ground")
+			was_in_air = false
+			ending_y = global_position.y
+			print(ending_y - starting_y)
+			if (ending_y - starting_y)  > max_fall_hieght and not legs_broken:
+				break_legs()
+			starting_y = global_position.y
+
 func handle_stamina() -> void:
 	if out_of_statima:
 		stamina += 0.4
@@ -219,9 +247,6 @@ func handle_gravity(delta: float) -> void:
 		if jumping == true:
 			ending_y = position.y
 			jumping = false
-			print(ending_y - starting_y)
-			if ending_y - starting_y > max_fall_hieght: #by default maxFallHieght is 50
-				break_legs()
 
 	else:
 
@@ -306,14 +331,15 @@ func update_animation() -> void:
 					PlayerAnim.current_animation = "idle"
 
 			PlayerState.WALKING:
-				print("walk")
 				if legs_broken:
 					PlayerAnim.current_animation = "Crawl"
 				else:
 					PlayerAnim.current_animation = "walk"
 
 			PlayerState.SPRINTING:
-				if legs_broken:
+				if x_input == 0:
+					PlayerAnim.current_animation = "idle"
+				elif legs_broken:
 					PlayerAnim.current_animation = "Run"
 				else:	
 					PlayerAnim.current_animation = "RunWalk"
