@@ -23,6 +23,10 @@ func mocking_Death():
 		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/2.mp3"))
 		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/3.mp3"))
 		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/4.mp3"))
+	if Type == "Wrong":
+		audio_bank.remove_at(0)
+		audio_bank.append("res://Assets/Sounds/DeathSounds/3.mp3")
+		audio_bank.append("res://Assets/Sounds/DeathSounds/2.mp3")
 	var audio = AudioStreamPlayer.new()
 	audio.stream = audio_bank.pick_random()
 	audio.volume_db = +8

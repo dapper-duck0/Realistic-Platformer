@@ -120,7 +120,7 @@ shape = SubResource("RectangleShape2D_oy2kj")
 position = Vector2(-842, 652)
 script = ExtResource("5_oy2kj")
 Player = NodePath("../Player")
-Type = "Pit"
+Type = "Wrong"
 RespondLocation = Vector2(214, 586)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=677218686]
