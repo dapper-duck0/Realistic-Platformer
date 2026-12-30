@@ -87,14 +87,12 @@ func heal_legs() -> void:
 func break_legs() -> void:
 	legs_broken = true
 		
-	if dead:
-		pass
-		#update state to dead
-		#prob just make dead unable to move, and change img to the dead one
-	jump_height += 30
-	Collision.scale /= 2
-	narrator_yelling()
-	print("Legs Broken: ", legs_broken)
+	if not dead:
+		jump_height += 30
+		Collision.scale /= 2
+		narrator_yelling()
+		print("Legs Broken: ", legs_broken)
+	
 	
 
 func _input(event: InputEvent) -> void:

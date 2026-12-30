@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://3tqgvtqgt164"]
+
+[ext_resource type="Texture2D" uid="uid://ehoh5tsdr8y6" path="res://Assets/Sprites/DIRT.png" id="3_xvfd8"]
+[ext_resource type="Texture2D" uid="uid://dvlooaip3y6ij" path="res://Assets/Sprites/ReverseControllsMusroom.png" id="4_kcrqe"]
+[ext_resource type="PackedScene" uid="uid://cmongmi7esypk" path="res://Prefab/PlayerPrefab.tscn" id="5_qe532"]
+[ext_resource type="Texture2D" uid="uid://c8aobpqe577ed" path="res://Assets/Sprites/Trophy.png" id="6_kcrqe"]
+[ext_resource type="PackedScene" uid="uid://dt2kbbefjom71" path="res://Prefab/RedMushroomPrefab.tscn" id="6_xvfd8"]
+[ext_resource type="Script" uid="uid://bs28tus8yprkt" path="res://Scripts/Trophy.gd" id="7_jtsax"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4vqr"]
+size = Vector2(99.87506, 102.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_74vt6"]
+size = Vector2(88.375, 52.36061)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n7adr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kcrqe"]
+size = Vector2(68, 70)
+
+[node name="Node2D" type="Node2D" unique_id=1326420450]
+
+[node name="Dirt" type="Sprite2D" parent="." unique_id=723534954]
+position = Vector2(577.5, 693)
+scale = Vector2(11.49, 1)
+texture = ExtResource("3_xvfd8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Dirt" unique_id=1849472759]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dirt/StaticBody2D" unique_id=378377588]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_i4vqr")
+
+[node name="Dirt3" type="Sprite2D" parent="." unique_id=1771319031]
+position = Vector2(7753, 578)
+scale = Vector2(132.0201, 1)
+texture = ExtResource("3_xvfd8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Dirt3" unique_id=1758523332]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dirt3/StaticBody2D" unique_id=1462531444]
+position = Vector2(-0.06059745, 2)
+shape = SubResource("RectangleShape2D_i4vqr")
+
+[node name="Dirt2" type="Sprite2D" parent="." unique_id=1118065934]
+position = Vector2(52, 593)
+texture = ExtResource("3_xvfd8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Dirt2" unique_id=1074230045]
+position = Vector2(-0.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dirt2/StaticBody2D" unique_id=252006597]
+shape = SubResource("RectangleShape2D_74vt6")
+
+[node name="Dirt2" type="Sprite2D" parent="Dirt2" unique_id=1857483167]
+position = Vector2(1054, 24.999996)
+scale = Vector2(1, 0.51000005)
+texture = ExtResource("3_xvfd8")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Dirt2/Dirt2" unique_id=205558038]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dirt2/Dirt2/RigidBody2D" unique_id=1776821292]
+position = Vector2(-5.8125, 16.376465)
+shape = SubResource("RectangleShape2D_74vt6")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1487573580]
+position = Vector2(147, 622)
+
+[node name="ReverseControllsMusroom" type="Sprite2D" parent="CharacterBody2D" unique_id=1419839109]
+texture = ExtResource("4_kcrqe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=67920206]
+position = Vector2(-5, 2)
+shape = SubResource("RectangleShape2D_n7adr")
+
+[node name="Player" parent="." unique_id=120146716 instance=ExtResource("5_qe532")]
+position = Vector2(1105, 529)
+
+[node name="Trophy2" type="Sprite2D" parent="." unique_id=2029502396]
+position = Vector2(1226, 477)
+texture = ExtResource("6_kcrqe")
+
+[node name="Area2D" type="Area2D" parent="Trophy2" unique_id=1826468044 node_paths=PackedStringArray("playerInput")]
+script = ExtResource("7_jtsax")
+playerInput = NodePath("../../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trophy2/Area2D" unique_id=457459382]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_kcrqe")
+
+[node name="Mushroom" parent="." unique_id=937698127 instance=ExtResource("6_xvfd8")]
+position = Vector2(190, 619)
+gravity_scale = 1.0
+freeze_mode = 1
