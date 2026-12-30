@@ -92,7 +92,7 @@ func break_legs() -> void:
 		Collision.scale /= 2
 		narrator_yelling()
 		print("Legs Broken: ", legs_broken)
-	
+		
 	
 
 func _input(event: InputEvent) -> void:
@@ -312,12 +312,35 @@ func narrator_yelling():
 		preload("res://Assets/Sounds/break leg narrator/5.mp3"),
 		preload("res://Assets/Sounds/break leg narrator/6.mp3")
 	]
+	var scream_bank = [
+		preload("res://Assets/Sounds/DeathSoundPlayer/ScreamTwo.mp3"),
+		preload("res://Assets/Sounds/DeathSoundPlayer/ScreamOne.mp3"),
+		preload("res://Assets/Sounds/DeathSoundPlayer/ScreamThree.mp3"),
+	]
+	
+	var splat_audio = AudioStreamPlayer.new()
+	splat_audio.stream = preload("res://Assets/Sounds/DeathSoundPlayer/splat-impact.mp3")
+	splat_audio.volume_db = -10
+	splat_audio.finished.connect(splat_audio.queue_free)
+	add_child(splat_audio)
+	
+	SoundMangement.play(splat_audio)
+	
+	var scream = AudioStreamPlayer.new()
+	scream.stream = scream_bank.pick_random()
+	scream.volume_db = -10
+	scream.finished.connect(splat_audio.queue_free)
+	add_child(scream)
+	SoundMangement.play(scream)
+	
+	
+	
 	var audio = AudioStreamPlayer.new()
 	audio.stream = audio_bank.pick_random()
 	audio.volume_db = +8
 	audio.finished.connect(audio.queue_free)
 	add_child(audio)
-	SoundMangement.play(audio) #hope you don't mind i put this function here, so the narrator mocks you for breaking your legs
+	SoundMangement.play_after_current(audio) #hope you don't mind i put this function here, so the narrator mocks you for breaking your legs
 
 func update_animation() -> void:
 	if is_on_floor() and not jumping and PlayerAnim.current_animation != "Jump":
