@@ -37,6 +37,30 @@ position = Vector2(0.32258224, 0.48386383)
 scale = Vector2(0.99999994, 0.9999999)
 shape = SubResource("RectangleShape2D_80o3c")
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D3/StaticBody2D" unique_id=1014712793]
+position = Vector2(0.32258224, 0.48386383)
+scale = Vector2(0.99999994, 0.9999999)
+shape = SubResource("RectangleShape2D_80o3c")
+
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=915934666]
+position = Vector2(585, -116)
+scale = Vector2(2.7299998, 0.31)
+texture = ExtResource("3_rrqwu")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D6" unique_id=172349867]
+position = Vector2(3.8146973e-06, 0)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D6/StaticBody2D" unique_id=711093481]
+position = Vector2(0.32258224, 0.48386383)
+scale = Vector2(0.99999994, 0.9999999)
+shape = SubResource("RectangleShape2D_80o3c")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D6/StaticBody2D" unique_id=409473175]
+position = Vector2(0.32258224, 0.48386383)
+scale = Vector2(0.99999994, 0.9999999)
+shape = SubResource("RectangleShape2D_80o3c")
+
 [node name="Sprite2D4" type="Sprite2D" parent="." unique_id=807903113]
 position = Vector2(734, 36)
 scale = Vector2(2.7299998, 0.31)
@@ -68,7 +92,7 @@ shape = SubResource("RectangleShape2D_80o3c")
 [node name="Player" parent="." unique_id=2025709935 instance=ExtResource("2_bnsdq")]
 
 [node name="LargeTreadMail" parent="." unique_id=1467418447 instance=ExtResource("3_tcp37")]
-position = Vector2(397, -70)
+position = Vector2(319, -17)
 
 [node name="LargeTreadMail2" parent="." unique_id=1483254280 instance=ExtResource("3_tcp37")]
 position = Vector2(853, -68)

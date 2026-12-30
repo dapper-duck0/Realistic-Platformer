@@ -94,16 +94,26 @@ func heal_legs() -> void:
 	
 	
 func break_legs() -> void:
-	legs_broken = true
-		
-	if not dead:
+	if not legs_broken and not dead:
+		legs_broken = true
 		jump_height += 30
 		Collision.scale /= 2
 		narrator_yelling()
 		print("Legs Broken: ", legs_broken)
-		
+	elif legs_broken:
+		update_death()
+		var audio_bank = [
+		preload("res://Assets/Sounds/DeathSounds/1.mp3")
+		]
 	
-
+		var audio = AudioStreamPlayer.new()
+		audio.stream = audio_bank.pick_random()
+		audio.volume_db = +8
+		audio.finished.connect(audio.queue_free)
+		add_child(audio)
+		SoundMangement.play_after_current(audio)
+		await audio.finished
+		get_tree().reload_current_scene()
 func _input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("legsbreak") and !event.is_echo():
@@ -214,7 +224,6 @@ func handle_movement(delta: float) -> void:
 		clampf(velocity_weight, 0.0, 1.0)
 	)
 
-
 # ==========================================
 # GRAVITY
 # ==========================================
@@ -225,15 +234,13 @@ func check_fall_damage():
 			starting_y = global_position.y
 		if not was_in_air:
 			was_in_air = true
-			
-
 	else:
 		if was_in_air:
 			print("Hit ground")
 			was_in_air = false
 			ending_y = global_position.y
 			print(ending_y - starting_y)
-			if (ending_y - starting_y)  > max_fall_hieght and not legs_broken:
+			if (ending_y - starting_y)  > max_fall_hieght:
 				break_legs()
 			starting_y = global_position.y
 
