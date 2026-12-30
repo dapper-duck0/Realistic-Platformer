@@ -23,6 +23,7 @@ var state: PlayerState = PlayerState.IDLE
 @onready var Sprite: Sprite2D = $Sprite2D
 @onready var PlayerAnim: AnimationPlayer = $AnimationPlayer
 @onready var StatamaBar: ProgressBar = $StatamaBar
+var footsteps: AudioStreamPlayer
 
 # ==========================================
 # MOVEMENT SETTINGS
@@ -69,7 +70,15 @@ var was_in_air: bool = false
 func _ready() -> void:
 	starting_y = position.y
 	ending_y = position.y
-
+	
+	var p = AudioStreamPlayer.new()
+	add_child(p)
+	p.bus = "SFX"
+	footsteps = p
+	footsteps.stream = load("res://Assets/Sounds/PlayerSounds/Steps.mp3")
+	footsteps.play()
+	footsteps.volume_db = -100
+	
 # ==========================================
 # INPUT
 # ==========================================
@@ -207,6 +216,15 @@ func handle_movement(delta: float) -> void:
 		current_acceleration if x_input != 0 else friction
 	)
 	
+	if x_input != 0 and state == PlayerState.SPRINTING and is_on_floor():
+		footsteps.pitch_scale = 1.5
+		footsteps.volume_db = 5
+	elif x_input != 0 and is_on_floor():
+		footsteps.pitch_scale = 1
+		footsteps.volume_db = 0
+	else:
+		footsteps.volume_db = -100.0
+	
 	Sprite.flip_h = x_input < 0
 	
 	velocity.x = lerp(
@@ -227,10 +245,9 @@ func check_fall_damage():
 			was_in_air = true
 	else:
 		if was_in_air:
-			print("Hit ground")
+			SoundManager.play("res://Assets/Sounds/PlayerSounds/Land.mp3")
 			was_in_air = false
 			ending_y = global_position.y
-			print(ending_y - starting_y)
 			if (ending_y - starting_y)  > max_fall_hieght:
 				break_legs()
 			starting_y = global_position.y
@@ -272,7 +289,6 @@ func handle_gravity(delta: float) -> void:
 	# Cut jump when releasing jump
 	if Input.is_action_just_released("ui_up") and velocity.y < 0:
 		velocity.y *= 0.5
-
 	# Stop upward movement against ceiling
 	if is_on_ceiling() and velocity.y < 0:
 		velocity.y = 0
@@ -310,7 +326,7 @@ func handle_jump() -> void:
 		coyote_time_activated = true
 		PlayerAnim.current_animation = "Jump"
 		jumping = true
-		
+		SoundManager.play("res://Assets/Sounds/PlayerSounds/Jump.mp3")
 		
 # ==========================================
 # ANIMATION
