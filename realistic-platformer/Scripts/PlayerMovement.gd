@@ -329,11 +329,9 @@ func narrator_yelling():
 	var scream = AudioStreamPlayer.new()
 	scream.stream = scream_bank.pick_random()
 	scream.volume_db = -10
-	scream.finished.connect(splat_audio.queue_free)
+	scream.finished.connect(scream.queue_free)
 	add_child(scream)
 	SoundMangement.play(scream)
-	
-	
 	
 	var audio = AudioStreamPlayer.new()
 	audio.stream = audio_bank.pick_random()
