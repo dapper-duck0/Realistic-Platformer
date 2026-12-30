@@ -78,13 +78,8 @@ func _ready() -> void:
 func update_death():
 	dead = true
 	PlayerAnim.current_animation = "Die"
-	var splat_audio = AudioStreamPlayer.new()
-	splat_audio.stream = preload("res://Assets/Sounds/DeathSoundPlayer/splat-impact.mp3")
-	splat_audio.volume_db = -10
-	splat_audio.finished.connect(splat_audio.queue_free)
-	add_child(splat_audio)
-	
-	SoundMangement.play(splat_audio)
+	SoundManager.stop_all()
+	SoundManager.play("res://Assets/Sounds/DeathSoundPlayer/splat-impact.mp3")
 
 func heal_legs() -> void:
 	legs_broken = false
@@ -103,16 +98,12 @@ func break_legs() -> void:
 	elif legs_broken:
 		update_death()
 		var audio_bank = [
-		preload("res://Assets/Sounds/DeathSounds/1.mp3")
+		"res://Assets/Sounds/DeathSounds/1.mp3"
 		]
 	
-		var audio = AudioStreamPlayer.new()
-		audio.stream = audio_bank.pick_random()
-		audio.volume_db = +8
-		audio.finished.connect(audio.queue_free)
-		add_child(audio)
-		SoundMangement.play_after_current(audio)
-		await audio.finished
+		SoundManager.play(audio_bank[0])
+		
+		await get_tree().create_timer(2).timeout
 		get_tree().reload_current_scene()
 func _input(event: InputEvent) -> void:
 
@@ -327,41 +318,27 @@ func handle_jump() -> void:
 
 func narrator_yelling():
 	var audio_bank = [
-		preload("res://Assets/Sounds/break leg narrator/1.mp3"),
-		preload("res://Assets/Sounds/break leg narrator/2.mp3"),
-		preload("res://Assets/Sounds/break leg narrator/3.mp3"),
-		preload("res://Assets/Sounds/break leg narrator/4.mp3"),
-		preload("res://Assets/Sounds/break leg narrator/5.mp3"),
-		preload("res://Assets/Sounds/break leg narrator/6.mp3")
+		"res://Assets/Sounds/break leg narrator/1.mp3",
+		"res://Assets/Sounds/break leg narrator/2.mp3",
+		"res://Assets/Sounds/break leg narrator/3.mp3",
+		"res://Assets/Sounds/break leg narrator/4.mp3",
+		"res://Assets/Sounds/break leg narrator/5.mp3",
+		"res://Assets/Sounds/break leg narrator/6.mp3"
 	]
 	var scream_bank = [
-		preload("res://Assets/Sounds/DeathSoundPlayer/ScreamTwo.mp3"),
-		preload("res://Assets/Sounds/DeathSoundPlayer/ScreamOne.mp3"),
-		preload("res://Assets/Sounds/DeathSoundPlayer/ScreamThree.mp3"),
+		"res://Assets/Sounds/DeathSoundPlayer/ScreamTwo.mp3",
+		"res://Assets/Sounds/DeathSoundPlayer/ScreamOne.mp3",
+		"res://Assets/Sounds/DeathSoundPlayer/ScreamThree.mp3",
 	]
 	
-	var splat_audio = AudioStreamPlayer.new()
-	splat_audio.stream = preload("res://Assets/Sounds/DeathSoundPlayer/splat-impact.mp3")
-	splat_audio.volume_db = -10
-	splat_audio.finished.connect(splat_audio.queue_free)
-	add_child(splat_audio)
+	var scream_pick = scream_bank.pick_random()
 	
-	SoundMangement.play(splat_audio)
+	SoundManager.play("res://Assets/Sounds/DeathSoundPlayer/splat-impact.mp3")
+	SoundManager.play(scream_bank.pick_random())
+	await get_tree().create_timer(1.5).timeout
 	
-	var scream = AudioStreamPlayer.new()
-	scream.stream = scream_bank.pick_random()
-	scream.volume_db = -10
-	scream.finished.connect(scream.queue_free)
-	add_child(scream)
-	SoundMangement.play(scream)
-	
-	var audio = AudioStreamPlayer.new()
-	audio.stream = audio_bank.pick_random()
-	audio.volume_db = +8
-	audio.finished.connect(audio.queue_free)
-	add_child(audio)
-	SoundMangement.play_after_current(audio) #hope you don't mind i put this function here, so the narrator mocks you for breaking your legs
-
+	if not dead:
+		SoundManager.play(audio_bank.pick_random())
 func update_animation() -> void:
 	if is_on_floor() and not jumping and PlayerAnim.current_animation != "Jump":
 		match state:	

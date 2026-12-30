@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://caxrhr817q0ga"]
+
+[ext_resource type="Script" uid="uid://td4lqv3fyj0y" path="res://Scripts/SoundManager.gd" id="1_bn0ye"]
+
+[node name="SoundManager" type="Node" unique_id=1668059430]
+script = ExtResource("1_bn0ye")
