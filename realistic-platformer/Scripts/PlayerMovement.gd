@@ -76,8 +76,15 @@ func _ready() -> void:
 
 
 func update_death():
-	print("I am Dead")
 	dead = true
+	PlayerAnim.current_animation = "Die"
+	var splat_audio = AudioStreamPlayer.new()
+	splat_audio.stream = preload("res://Assets/Sounds/DeathSoundPlayer/splat-impact.mp3")
+	splat_audio.volume_db = -10
+	splat_audio.finished.connect(splat_audio.queue_free)
+	add_child(splat_audio)
+	
+	SoundMangement.play(splat_audio)
 
 func heal_legs() -> void:
 	legs_broken = false
@@ -85,7 +92,7 @@ func heal_legs() -> void:
 	jump_height -= 30
 	print("Legs Healed: ", legs_broken)
 	
-
+	
 func break_legs() -> void:
 	legs_broken = true
 		
@@ -112,7 +119,13 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 
 	# Get movement input
+	
 	x_input = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
+
+	if dead:
+		handle_gravity(delta)
+		move_and_slide()
+		return
 
 	# Update player state
 	update_state()
