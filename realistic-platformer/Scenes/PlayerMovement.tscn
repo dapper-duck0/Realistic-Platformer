@@ -1,10 +1,55 @@
 [gd_scene format=3 uid="uid://dijhskyeeuj6a"]
 
 [ext_resource type="PackedScene" uid="uid://cmongmi7esypk" path="res://Prefab/PlayerPrefab.tscn" id="2_bnsdq"]
+[ext_resource type="Texture2D" uid="uid://dxxb6e06l8e6k" path="res://Assets/Sprites/TreadMail/SmallSprite.png" id="3_2oseh"]
 [ext_resource type="Texture2D" uid="uid://ehoh5tsdr8y6" path="res://Assets/Sprites/DIRT.png" id="3_rrqwu"]
+[ext_resource type="Script" uid="uid://v78y6hbeetg0" path="res://Scripts/TreadMailAnimation.gd" id="4_tcp37"]
+[ext_resource type="Script" uid="uid://b06p6wdcm2adt" path="res://Scripts/TreadMailPush.gd" id="5_rrqwu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_80o3c"]
 size = Vector2(99.35486, 100.96776)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcp37"]
+size = Vector2(99.75, 20)
+
+[sub_resource type="Animation" id="Animation_2oseh"]
+resource_name = "Idle"
+length = 0.28572858420163394
+loop_mode = 1
+step = 0.14285715
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13730027),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(0, 24, 100, 48), Rect2(100, 24, 100, 48)]
+}
+
+[sub_resource type="Animation" id="Animation_tcp37"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 24, 100, 48)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rrqwu"]
+_data = {
+&"Idle": SubResource("Animation_2oseh"),
+&"RESET": SubResource("Animation_tcp37")
+}
 
 [node name="PlayerMovement" type="Node2D" unique_id=428078599]
 
@@ -65,3 +110,31 @@ scale = Vector2(0.99999994, 0.9999999)
 shape = SubResource("RectangleShape2D_80o3c")
 
 [node name="Player" parent="." unique_id=2025709935 instance=ExtResource("2_bnsdq")]
+
+[node name="SmallTreadMail" type="Sprite2D" parent="." unique_id=1515778697]
+position = Vector2(348, -1)
+scale = Vector2(2, 2)
+texture = ExtResource("3_2oseh")
+region_enabled = true
+region_rect = Rect2(0, 24, 100, 48)
+script = ExtResource("4_tcp37")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="SmallTreadMail" unique_id=1172319153]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SmallTreadMail/StaticBody2D" unique_id=237062268]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_tcp37")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SmallTreadMail" unique_id=273444596]
+libraries/ = SubResource("AnimationLibrary_rrqwu")
+
+[node name="Area2D" type="Area2D" parent="SmallTreadMail" unique_id=1926800097]
+script = ExtResource("5_rrqwu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SmallTreadMail/Area2D" unique_id=336179385]
+position = Vector2(0, 1)
+scale = Vector2(0.9, 1.1)
+shape = SubResource("RectangleShape2D_tcp37")
+
+[connection signal="body_entered" from="SmallTreadMail/Area2D" to="SmallTreadMail/Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="SmallTreadMail/Area2D" to="SmallTreadMail/Area2D" method="_on_body_exited"]

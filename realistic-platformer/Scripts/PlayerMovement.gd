@@ -36,6 +36,8 @@ var gravity: float = 9.0
 var stamina: float = 100.0
 var starting_y: float
 var ending_y: float
+var target_velocity: float
+var extra_force = 0.0
 
 const MAX_GRAVITY: float = 13.0
 
@@ -185,7 +187,7 @@ func handle_movement(delta: float) -> void:
 		current_acceleration /= SPRINT_MULTIPLIER
 		
 	# Horizontal movement
-	var target_velocity: float = x_input * current_speed
+	target_velocity = x_input * current_speed + extra_force
 
 	var velocity_weight: float = delta * (
 		current_acceleration if x_input != 0 else friction
