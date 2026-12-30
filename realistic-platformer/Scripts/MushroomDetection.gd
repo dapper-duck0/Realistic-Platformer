@@ -14,7 +14,7 @@ func _body_entered(body: Node2D):
 
 func powerUp(player: Node2D):
 	vertexExplode.call_deferred()
-	#player.unbreak_legs()
+	player.heal_legs()
 	get_parent().queue_free()
 	
 func vertexExplode():
