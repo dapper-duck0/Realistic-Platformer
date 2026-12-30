@@ -142,8 +142,5 @@ position = Vector2(1147, 704)
 [node name="RigidBody2D2" parent="." unique_id=1657010578 instance=ExtResource("7_rdb2v")]
 position = Vector2(1384, 474)
 
-[node name="RigidBody2D3" parent="." unique_id=527712340 instance=ExtResource("7_rdb2v")]
-position = Vector2(392, 1347)
-
 [node name="RigidBody2D4" parent="." unique_id=1132139938 instance=ExtResource("7_rdb2v")]
 position = Vector2(1248, 430)
