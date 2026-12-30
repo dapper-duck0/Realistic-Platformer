@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cmongmi7esypk" path="res://Prefab/PlayerPrefab.tscn" id="2_bnsdq"]
 [ext_resource type="Texture2D" uid="uid://ehoh5tsdr8y6" path="res://Assets/Sprites/DIRT.png" id="3_rrqwu"]
 [ext_resource type="PackedScene" uid="uid://bskw7orw2bs40" path="res://Prefab/Large_tread_prefab.tscn" id="3_tcp37"]
+[ext_resource type="PackedScene" uid="uid://bb1o1w4vk6eic" path="res://Prefab/saw_blade_prefab.tscn" id="4_tcp37"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_80o3c"]
 size = Vector2(99.35486, 100.96776)
@@ -100,5 +101,10 @@ position = Vector2(853, -68)
 [node name="Area2D" parent="LargeTreadMail2" index="2" unique_id=1784138052]
 speed = -240.0
 right = false
+
+[node name="SawBlade" parent="." unique_id=2074674638 instance=ExtResource("4_tcp37")]
+position = Vector2(233, -152)
+rotation = -3.1411574
+scale = Vector2(2.7645135, 1.555519)
 
 [editable path="LargeTreadMail2"]

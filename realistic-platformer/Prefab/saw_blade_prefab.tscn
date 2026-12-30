@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bb1o1w4vk6eic"]
+
+[ext_resource type="Texture2D" uid="uid://bd5ueo1fbmvdw" path="res://Assets/Sprites/pixilart-sprite11.png" id="1_7um3w"]
+[ext_resource type="Script" uid="uid://v78y6hbeetg0" path="res://Scripts/TreadMailAnimation.gd" id="2_sqkki"]
+[ext_resource type="Script" uid="uid://df74d80igakv4" path="res://Scripts/KillBox.gd" id="2_xmym2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrqwu"]
+size = Vector2(68.131874, 26.451998)
+
+[sub_resource type="Animation" id="Animation_ruu7e"]
+resource_name = "Idle"
+length = 0.42858573344498874
+loop_mode = 1
+step = 0.14285715
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15404348),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(-6, 8, 108, 68), Rect2(94, 8, 108, 68)]
+}
+
+[sub_resource type="Animation" id="Animation_p2bay"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(-6, 8, 108, 68)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_idhnm"]
+_data = {
+&"Idle": SubResource("Animation_ruu7e"),
+&"RESET": SubResource("Animation_p2bay")
+}
+
+[node name="SawBlade" type="Sprite2D" unique_id=2074674638]
+scale = Vector2(2.7299998, 1.625588)
+texture = ExtResource("1_7um3w")
+region_enabled = true
+region_rect = Rect2(-6, 8, 108, 68)
+script = ExtResource("2_sqkki")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=910629027]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=864841186]
+position = Vector2(0.7325897, -12.610817)
+scale = Vector2(0.9999999, 0.9999991)
+shape = SubResource("RectangleShape2D_rrqwu")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=715278061]
+script = ExtResource("2_xmym2")
+Type = "Saw"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=939921066]
+position = Vector2(0.9799957, 16)
+scale = Vector2(0.8, 1)
+shape = SubResource("RectangleShape2D_rrqwu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1259903460]
+libraries/ = SubResource("AnimationLibrary_idhnm")

@@ -10,7 +10,7 @@ func _body_entered(body: Node2D):
 	print(body, " / ", Player)
 	if body is TileMapLayer:
 		return
-	if body == Player:
+	if body.name == "Player":
 		body.update_death()
 		await mocking_Death()
 	get_tree().reload_current_scene()
@@ -24,6 +24,10 @@ func mocking_Death():
 		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/3.mp3"))
 		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/4.mp3"))
 	if Type == "Wrong":
+		audio_bank.remove_at(0)
+		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/3.mp3"))
+		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/2.mp3"))
+	if Type == "Saw":
 		audio_bank.remove_at(0)
 		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/3.mp3"))
 		audio_bank.append(preload("res://Assets/Sounds/DeathSounds/2.mp3"))
