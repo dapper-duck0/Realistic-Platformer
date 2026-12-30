@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dt2kbbefjom71" path="res://Prefab/RedMushroomPrefab.tscn" id="6_sa0i8"]
 [ext_resource type="PackedScene" uid="uid://cr67x6akgiqtx" path="res://Prefab/FallingPlatform.tscn" id="7_rdb2v"]
 [ext_resource type="PackedScene" uid="uid://cjpaetuds5lw3" path="res://Prefab/small_tread_prefab.tscn" id="8_43uqb"]
+[ext_resource type="PackedScene" uid="uid://bb1o1w4vk6eic" path="res://Prefab/saw_blade_prefab.tscn" id="9_5q7gb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_062b8"]
 texture = ExtResource("1_5ms4e")
@@ -152,5 +153,8 @@ position = Vector2(2061, 643)
 [node name="Area2D" parent="SmallTreadMail" index="2" unique_id=1784138052]
 speed = -240.0
 right = false
+
+[node name="SawBlade" parent="." unique_id=2074674638 instance=ExtResource("9_5q7gb")]
+position = Vector2(4059.0005, 367)
 
 [editable path="SmallTreadMail"]
