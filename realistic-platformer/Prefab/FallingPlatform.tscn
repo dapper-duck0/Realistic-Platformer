@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cr67x6akgiqtx"]
+
+[ext_resource type="Texture2D" uid="uid://dkd3f8q72tlqf" path="res://Assets/Sprites/fallingPlatformArt/pixil-frame-0.png" id="1_de70m"]
+[ext_resource type="Script" uid="uid://1r6xjg4gvn7k" path="res://Scripts/FallingPlatform.gd" id="2_xu0iv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xu0iv"]
+size = Vector2(67, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x0c6k"]
+size = Vector2(67, 7)
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=169726336]
+gravity_scale = 0.0
+
+[node name="PixilFrame0" type="Sprite2D" parent="." unique_id=1102684273]
+texture = ExtResource("1_de70m")
+
+[node name="Area2D" type="Area2D" parent="PixilFrame0" unique_id=1243020685]
+script = ExtResource("2_xu0iv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PixilFrame0/Area2D" unique_id=1712037144]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_xu0iv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=641616702]
+position = Vector2(-0.5, 3.5)
+shape = SubResource("RectangleShape2D_x0c6k")
