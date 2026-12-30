@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		time_on = 0.0
 		time_off += delta
-		if time_off >= timeToWait * waitMultiplyer:
+		if time_off >= timeToWait * waitMultiplyer and currentState == states.size() - 1:
 			get_parent().texture = states[0]
 			currentState = 0
 			set_body_on(true)
