@@ -1,6 +1,15 @@
 [gd_scene format=4 uid="uid://bxdcxq5a0acok"]
 
 [ext_resource type="PackedScene" uid="uid://bfqns0jetugfp" path="res://Prefab/TileMapPrefab.tscn" id="1_uebgo"]
+[ext_resource type="Texture2D" uid="uid://b82hivt87ewey" path="res://Assets/UI/Letters/W.png" id="2_qfyqv"]
+[ext_resource type="Texture2D" uid="uid://btd35okdk0net" path="res://Assets/UI/Letters/h.png" id="3_pie25"]
+[ext_resource type="Texture2D" uid="uid://1dgon4nj0akt" path="res://Assets/UI/Letters/E.png" id="4_2jiiu"]
+[ext_resource type="Texture2D" uid="uid://brt2ohy3erg5" path="res://Assets/UI/Letters/R.png" id="5_awp6w"]
+[ext_resource type="Texture2D" uid="uid://csjpo8wjccbl3" path="res://Assets/UI/Letters/UpperH.png" id="6_qu6cc"]
+[ext_resource type="Texture2D" uid="uid://ckxoljrtyynjy" path="res://Assets/UI/Letters/O.png" id="7_4hokt"]
+[ext_resource type="Texture2D" uid="uid://c0046s8s7puf3" path="res://Assets/UI/Letters/U.png" id="8_swiah"]
+[ext_resource type="Texture2D" uid="uid://cdtvkr8kkbma" path="res://Assets/UI/Letters/S.png" id="9_75epk"]
+[ext_resource type="Texture2D" uid="uid://8ee6cau2pygj" path="res://Assets/UI/Words/pixil-frame-0.png" id="10_3ah5x"]
 
 [node name="Node2D" type="Node2D" unique_id=180902821]
 
@@ -8,17 +17,108 @@
 position = Vector2(-7, -11)
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAADAAcAAAAAAAAAAAACAAcAAAAAAAAAAAABAAcAAAAAAAAAAAAAAAcAAAAAAAAAAAD//wcAAAAAAAAAAAD//wYAAAAAAAAAAAD//wUAAAAAAAAAAAD//wQAAAAAAAAAAAD//wMAAAAAAAAAAAD//wIAAAAAAAAAAAD//wEAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAAAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAMAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAMAAAAAAAAAAAADAAMAAAAAAAAAAAACAAMAAAAAAAAAAAABAAMAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAACAAUAAAAAAAAAAAABAAUAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAA=")
 
-[node name="TextEdit" type="TextEdit" parent="." unique_id=1665630664]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 1078.0
-offset_bottom = 635.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "WhereHouse
-	Invasion"
+[node name="Where" type="Node2D" parent="." unique_id=439156889]
+
+[node name="W" type="Sprite2D" parent="Where" unique_id=1846302166]
+position = Vector2(108.00003, 146)
+rotation = 0.34557518
+scale = Vector2(4.34, 5.06)
+texture = ExtResource("2_qfyqv")
+
+[node name="H" type="Sprite2D" parent="Where" unique_id=602045087]
+position = Vector2(248.25003, 170.5)
+rotation = -0.34557515
+scale = Vector2(4.149999, 4.26)
+texture = ExtResource("3_pie25")
+
+[node name="E" type="Sprite2D" parent="Where" unique_id=1063779426]
+position = Vector2(383.25, 164.75)
+rotation = 0.4607669
+scale = Vector2(4.23, 4.29)
+texture = ExtResource("4_2jiiu")
+
+[node name="R" type="Sprite2D" parent="Where" unique_id=101786585]
+position = Vector2(501.00006, 184)
+rotation = 0.08726646
+scale = Vector2(4.06, 3.8400002)
+texture = ExtResource("5_awp6w")
+
+[node name="E2" type="Sprite2D" parent="Where" unique_id=1407146314]
+position = Vector2(612, 174)
+rotation = -0.122173056
+scale = Vector2(4.0299997, 3.7599998)
+texture = ExtResource("4_2jiiu")
+
+[node name="House" type="Node2D" parent="." unique_id=235096359]
+position = Vector2(431, -109)
+
+[node name="UpperH" type="Sprite2D" parent="House" unique_id=1631189974]
+position = Vector2(145, 390.99997)
+rotation = 0.34557518
+scale = Vector2(4.8, 4.74)
+texture = ExtResource("6_qu6cc")
+
+[node name="O" type="Sprite2D" parent="House" unique_id=1204009530]
+position = Vector2(277, 399)
+rotation = 0.8063421
+scale = Vector2(6.6, 4.9199996)
+texture = ExtResource("7_4hokt")
+
+[node name="U" type="Sprite2D" parent="House" unique_id=1542992960]
+position = Vector2(423, 403)
+rotation = -0.34557515
+scale = Vector2(4.38, 4.48)
+texture = ExtResource("8_swiah")
+
+[node name="S" type="Sprite2D" parent="House" unique_id=263523622]
+position = Vector2(526, 392)
+rotation = 0.11519173
+scale = Vector2(3.9, 4.16)
+texture = ExtResource("9_75epk")
+
+[node name="E3" type="Sprite2D" parent="House" unique_id=226861746]
+position = Vector2(629.00006, 399)
+rotation = -0.34557518
+scale = Vector2(5.28, 5.28)
+texture = ExtResource("4_2jiiu")
+
+[node name="Whoosh" type="Node2D" parent="." unique_id=1770818502]
+position = Vector2(254, 440)
+scale = Vector2(2.73, 3.4399998)
+
+[node name="W" type="Sprite2D" parent="Whoosh" unique_id=1418515853]
+position = Vector2(-23.443218, -6.395344)
+scale = Vector2(1.0256411, 0.8430234)
+texture = ExtResource("2_qfyqv")
+
+[node name="H" type="Sprite2D" parent="Whoosh" unique_id=2011955627]
+position = Vector2(8.791223, -9.302325)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("3_pie25")
+
+[node name="O" type="Sprite2D" parent="Whoosh" unique_id=241142036]
+position = Vector2(36.99636, -6.9767494)
+scale = Vector2(1.3626375, 0.9593025)
+texture = ExtResource("7_4hokt")
+
+[node name="O2" type="Sprite2D" parent="Whoosh" unique_id=1315409613]
+position = Vector2(66.300385, -6.9767494)
+scale = Vector2(1.3113555, 0.9709304)
+texture = ExtResource("7_4hokt")
+
+[node name="S" type="Sprite2D" parent="Whoosh" unique_id=1190056269]
+position = Vector2(93.77292, -6.540699)
+scale = Vector2(0.9816851, 0.7151164)
+texture = ExtResource("9_75epk")
+
+[node name="H2" type="Sprite2D" parent="Whoosh" unique_id=886171576]
+position = Vector2(116.483536, -6.104664)
+scale = Vector2(0.9743591, 0.6744187)
+texture = ExtResource("3_pie25")
+
+[node name="Button" type="Button" parent="Whoosh" unique_id=1352250473]
+offset_left = -81.31868
+offset_top = -30.523262
+offset_right = 76.68132
+offset_bottom = 77.47674
+icon = ExtResource("10_3ah5x")
