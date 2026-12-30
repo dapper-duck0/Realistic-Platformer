@@ -40,6 +40,9 @@ var ending_y: float
 var target_velocity: float
 var extra_force = 0.0
 
+const PIECE = preload("res://Assets/Sprites/Blood.png")
+var shadderAmount = 45
+
 const MAX_GRAVITY: float = 13.0
 
 @export var max_speed: float = 200.0
@@ -87,6 +90,7 @@ func _ready() -> void:
 func update_death():
 	dead = true
 	PlayerAnim.current_animation = "Die"
+	vertexExplode()
 	SoundManager.stop_all()
 	SoundManager.play("res://Assets/Sounds/DeathSoundPlayer/splat-impact.mp3")
 
@@ -125,6 +129,35 @@ func _input(event: InputEvent) -> void:
 # ==========================================
 # PHYSICS
 # ==========================================
+
+func vertexExplode():
+	
+	var parent = get_parent()
+	var holder = parent.get_parent() 
+	var center = global_position
+
+	for i in shadderAmount:
+		var piece = RigidBody2D.new()
+		piece.mass = 0.2
+		piece.collision_layer = 2
+		piece.collision_mask = 1 | 2
+
+		var sprite = Sprite2D.new()
+		sprite.scale = Vector2.ONE * 2
+		sprite.texture = PIECE
+		piece.add_child(sprite)
+
+		var shape = CollisionShape2D.new()
+		shape.shape = RectangleShape2D.new()
+		shape.shape.size = PIECE.get_size()/20
+		piece.add_child(shape)
+
+		var offset = (Vector2(i % 5 - 2, i / 5 - 2) * PIECE.get_size())/20
+		piece.position = holder.to_local(center + offset) if holder is Node2D else center + offset
+		piece.linear_velocity = offset.normalized() * randf_range(100, 250)
+		holder.add_child(piece)
+
+
 
 func _physics_process(delta: float) -> void:
 
