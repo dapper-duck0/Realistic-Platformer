@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://df74d80igakv4" path="res://Scripts/KillBox.gd" id="5_oy2kj"]
 [ext_resource type="PackedScene" uid="uid://dt2kbbefjom71" path="res://Prefab/RedMushroomPrefab.tscn" id="6_sa0i8"]
 [ext_resource type="PackedScene" uid="uid://cr67x6akgiqtx" path="res://Prefab/FallingPlatform.tscn" id="7_rdb2v"]
+[ext_resource type="PackedScene" uid="uid://cjpaetuds5lw3" path="res://Prefab/small_tread_prefab.tscn" id="8_43uqb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_062b8"]
 texture = ExtResource("1_5ms4e")
@@ -114,7 +115,7 @@ Type = "Pit"
 RespondLocation = Vector2(214, 586)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=228794643]
-position = Vector2(98, 312)
+position = Vector2(113, -10)
 shape = SubResource("RectangleShape2D_oy2kj")
 
 [node name="Area2D3" type="Area2D" parent="." unique_id=700336567 node_paths=PackedStringArray("Player")]
@@ -144,3 +145,12 @@ position = Vector2(1384, 474)
 
 [node name="RigidBody2D4" parent="." unique_id=1132139938 instance=ExtResource("7_rdb2v")]
 position = Vector2(1248, 430)
+
+[node name="SmallTreadMail" parent="." unique_id=1467418447 instance=ExtResource("8_43uqb")]
+position = Vector2(2061, 643)
+
+[node name="Area2D" parent="SmallTreadMail" index="2" unique_id=1784138052]
+speed = -240.0
+right = false
+
+[editable path="SmallTreadMail"]
