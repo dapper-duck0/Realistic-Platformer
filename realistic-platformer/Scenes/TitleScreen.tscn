@@ -15,6 +15,11 @@
 [ext_resource type="Script" uid="uid://cv1c2u1mrndqo" path="res://Scripts/LevelSelectButton.gd" id="12_2jiiu"]
 [ext_resource type="Texture2D" uid="uid://hemffnqalisn" path="res://Assets/UI/Words/Quit.png" id="13_awp6w"]
 [ext_resource type="Script" uid="uid://bua8pclujrvuc" path="res://Scripts/KillGame.gd" id="14_qu6cc"]
+[ext_resource type="Texture2D" uid="uid://1oj7rka5sewn" path="res://Assets/UI/current/Current.png" id="16_jhb10"]
+[ext_resource type="Texture2D" uid="uid://ct33esxpx16nw" path="res://Assets/UI/current/1.png" id="17_deutk"]
+[ext_resource type="Script" uid="uid://mdf2sdy74nhd" path="res://Scripts/CurrentLevelDesplay.gd" id="17_fvr0n"]
+[ext_resource type="Texture2D" uid="uid://b432fkipneeom" path="res://Assets/UI/current/2.png" id="18_fvr0n"]
+[ext_resource type="Texture2D" uid="uid://dufu548igx2tf" path="res://Assets/UI/current/3.png" id="19_o6bmn"]
 
 [node name="Node2D" type="Node2D" unique_id=180902821]
 
@@ -23,6 +28,7 @@ position = Vector2(-7, -11)
 tile_map_data = PackedByteArray("AAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAD//wYAAAAAAAAAAAD//wUAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAHAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAACAAEAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAD//wIAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAJAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAADAAcAAAAAAAAAAAACAAcAAAAAAAAAAAABAAcAAAAAAAAAAAAAAAcAAAAAAAAAAAD//wcAAAAAAAAAAAD//wAAAAAAAAAAAAA=")
 
 [node name="Where" type="Node2D" parent="." unique_id=439156889]
+position = Vector2(0, -80)
 
 [node name="W" type="Sprite2D" parent="Where" unique_id=1846302166]
 position = Vector2(108.00003, 146)
@@ -31,7 +37,7 @@ scale = Vector2(4.34, 5.06)
 texture = ExtResource("2_qfyqv")
 
 [node name="H" type="Sprite2D" parent="Where" unique_id=602045087]
-position = Vector2(248.25003, 170.5)
+position = Vector2(237, 151)
 rotation = -0.34557515
 scale = Vector2(4.149999, 4.26)
 texture = ExtResource("3_pie25")
@@ -55,7 +61,7 @@ scale = Vector2(4.0299997, 3.7599998)
 texture = ExtResource("4_2jiiu")
 
 [node name="House" type="Node2D" parent="." unique_id=235096359]
-position = Vector2(431, -109)
+position = Vector2(414, -189)
 
 [node name="UpperH" type="Sprite2D" parent="House" unique_id=1631189974]
 position = Vector2(145, 390.99997)
@@ -88,7 +94,7 @@ scale = Vector2(5.28, 5.28)
 texture = ExtResource("4_2jiiu")
 
 [node name="Whoosh" type="Node2D" parent="." unique_id=1770818502]
-position = Vector2(254, 440)
+position = Vector2(244, 349)
 scale = Vector2(2.73, 3.4399998)
 
 [node name="W" type="Sprite2D" parent="Whoosh" unique_id=1418515853]
@@ -97,7 +103,7 @@ scale = Vector2(1.0256411, 0.8430234)
 texture = ExtResource("2_qfyqv")
 
 [node name="H" type="Sprite2D" parent="Whoosh" unique_id=2011955627]
-position = Vector2(8.791223, -9.302325)
+position = Vector2(9.523811, -6.6860466)
 scale = Vector2(1.0000001, 1.0000001)
 texture = ExtResource("3_pie25")
 
@@ -122,29 +128,51 @@ scale = Vector2(0.9743591, 0.6744187)
 texture = ExtResource("3_pie25")
 
 [node name="Button" type="Button" parent="." unique_id=1853164421]
-offset_left = 59.999996
-offset_top = 500.0
-offset_right = 189.0
-offset_bottom = 552.0
+offset_left = 59.000004
+offset_top = 398.00003
+offset_right = 188.0
+offset_bottom = 450.00003
 scale = Vector2(2.5, 2.5)
 icon = ExtResource("10_3ah5x")
 script = ExtResource("11_4hokt")
 
 [node name="Button2" type="Button" parent="." unique_id=1108311514]
-offset_left = 770.00006
-offset_top = 498.0
-offset_right = 899.00006
-offset_bottom = 550.0
+offset_left = 793.0
+offset_top = 400.99997
+offset_right = 922.0
+offset_bottom = 452.99997
 scale = Vector2(2.5, 2.5)
 icon = ExtResource("13_awp6w")
 script = ExtResource("14_qu6cc")
 
 [node name="MenuButton" type="MenuButton" parent="." unique_id=1590039014 node_paths=PackedStringArray("playButton")]
-offset_left = 413.0
-offset_top = 499.0
-offset_right = 542.0
-offset_bottom = 550.0
+offset_left = 417.00003
+offset_top = 401.0
+offset_right = 546.0
+offset_bottom = 452.0
 scale = Vector2(2.5, 2.5)
 icon = ExtResource("11_pie25")
 script = ExtResource("12_2jiiu")
 playButton = NodePath("../Button")
+
+[node name="Current" type="Sprite2D" parent="." unique_id=1358879336 node_paths=PackedStringArray("levelSelection")]
+position = Vector2(586, 562)
+scale = Vector2(2, 2)
+texture = ExtResource("16_jhb10")
+script = ExtResource("17_fvr0n")
+levelSelection = NodePath("../MenuButton")
+
+[node name="1" type="Sprite2D" parent="Current" unique_id=630194087]
+position = Vector2(-0.5, 0)
+texture = ExtResource("17_deutk")
+
+[node name="2" type="Sprite2D" parent="Current" unique_id=507697535]
+position = Vector2(-0.5, 0)
+texture = ExtResource("18_fvr0n")
+
+[node name="3" type="Sprite2D" parent="Current" unique_id=1622400342]
+position = Vector2(-0.5, 0)
+texture = ExtResource("19_o6bmn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1526913399]
+position = Vector2(578, 322)

@@ -1,6 +1,7 @@
 extends MenuButton
 
 @export var playButton: Button
+var current: int
 
 func _ready():
 	var popup = get_popup()
@@ -13,7 +14,10 @@ func _on_item_pressed(id: int):
 	match id:
 		0:
 			playButton.selected = 1
+			current = 1
 		1:
 			playButton.selected = 2
+			current = 2
 		2:
 			playButton.selected = 3
+			current = 3
