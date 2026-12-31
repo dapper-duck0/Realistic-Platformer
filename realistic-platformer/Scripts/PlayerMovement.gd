@@ -155,7 +155,7 @@ func vertexExplode():
 		var offset = (Vector2(i % 5 - 2, i / 5 - 2) * PIECE.get_size())/20
 		piece.position = holder.to_local(center + offset) if holder is Node2D else center + offset
 		piece.linear_velocity = offset.normalized() * randf_range(100, 250)
-		holder.add_child(piece)
+		holder.add_child.call_deferred(piece)
 
 
 
