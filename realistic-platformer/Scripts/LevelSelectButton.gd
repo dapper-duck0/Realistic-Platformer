@@ -21,3 +21,6 @@ func _on_item_pressed(id: int):
 		2:
 			playButton.selected = 3
 			current = 3
+
+func levelCheck():
+	SceneManager.unlockedLevels[0]
