@@ -6,6 +6,10 @@ var listOfScenes = ["res://Scenes/TitleScreen.tscn", "res://Scenes/LevelOne.tscn
 func loadNextScene():
 	currentScene = (currentScene + 1) % listOfScenes.size()  # wraps to the title screen
 	get_tree().change_scene_to_file.call_deferred(listOfScenes[currentScene])
+	
+func loadSelectLevel(Level: int):
+	currentScene = Level
+	get_tree().change_scene_to_file.call_deferred(listOfScenes[Level])
 
 func reloadCurrentScene():
 	get_tree().change_scene_to_file.call_deferred(listOfScenes[currentScene])
