@@ -1,5 +1,4 @@
 extends Area2D
-@export var Player: CharacterBody2D
 @export var Type: String
 @export var RespondLocation: Vector2
 

@@ -1,13 +1,12 @@
 extends Node
 
 var currentScene = 0
-var unlockedLevels = [1]
-var listOfScenes = ["res://Scenes/TitleScreen.tscn", "res://Scenes/LevelOne.tscn", "res://Scenes/LevelTwo.tscn","res://Scenes/LevelThree.tscn", "res://Scenes/TitleScreen.tscn"]
+var unlockedLevels = [true, true, false, false]
+var listOfScenes = ["res://Scenes/TitleScreen.tscn", "res://Scenes/LevelOne.tscn", "res://Scenes/LevelTwo.tscn","res://Scenes/LevelThree.tscn"]
 
 func loadNextScene():
 	currentScene = (currentScene + 1) % listOfScenes.size()  # wraps to the title screen
-	if currentScene not in unlockedLevels:
-		unlockedLevels.append(currentScene)
+	unlockedLevels[currentScene] = true
 	get_tree().change_scene_to_file.call_deferred(listOfScenes[currentScene])
 	
 func loadSelectLevel(Level: int):

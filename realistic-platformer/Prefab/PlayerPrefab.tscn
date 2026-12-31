@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cg55nf05okxd8" path="res://Scripts/PlayerMovement.gd" id="1_wuoir"]
 [ext_resource type="Texture2D" uid="uid://3vaftc7cq4t0" path="res://Assets/Sprites/PlayerTen.png" id="2_wuoir"]
+[ext_resource type="Script" uid="uid://ce63nnqjlcgou" path="res://Scripts/PauseScreen.gd" id="3_2yvt5"]
 [ext_resource type="AudioStream" uid="uid://b3mt33p13k7rj" path="res://Assets/Sounds/Music/art_roseman-happy-classical-piano-655884.mp3" id="3_hch3g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jhxb0"]
@@ -259,6 +260,9 @@ hit_from_inside = true
 position = Vector2(117, -73)
 zoom = Vector2(0.5, 0.5)
 position_smoothing_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="PlayerCamera" unique_id=586540028]
+script = ExtResource("3_2yvt5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=698341776]
 libraries/ = SubResource("AnimationLibrary_80o3c")

@@ -103,9 +103,8 @@ playerInput = NodePath("../../Player")
 position = Vector2(0, 18)
 shape = SubResource("RectangleShape2D_sa0i8")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1333111324 node_paths=PackedStringArray("Player")]
+[node name="Area2D" type="Area2D" parent="." unique_id=1333111324]
 script = ExtResource("5_oy2kj")
-Player = NodePath("../Player")
 Type = "Pit"
 RespondLocation = Vector2(214, 586)
 
@@ -113,10 +112,9 @@ RespondLocation = Vector2(214, 586)
 position = Vector2(1149, 1110)
 shape = SubResource("RectangleShape2D_rdb2v")
 
-[node name="Area2D2" type="Area2D" parent="." unique_id=598333823 node_paths=PackedStringArray("Player")]
+[node name="Area2D2" type="Area2D" parent="." unique_id=598333823]
 position = Vector2(1702, 1152)
 script = ExtResource("5_oy2kj")
-Player = NodePath("../Player")
 Type = "Pit"
 RespondLocation = Vector2(214, 586)
 
@@ -124,10 +122,9 @@ RespondLocation = Vector2(214, 586)
 position = Vector2(113, -10)
 shape = SubResource("RectangleShape2D_oy2kj")
 
-[node name="Area2D3" type="Area2D" parent="." unique_id=700336567 node_paths=PackedStringArray("Player")]
+[node name="Area2D3" type="Area2D" parent="." unique_id=700336567]
 position = Vector2(-842, 652)
 script = ExtResource("5_oy2kj")
-Player = NodePath("../Player")
 Type = "Wrong"
 RespondLocation = Vector2(214, 586)
 

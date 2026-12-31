@@ -9,6 +9,8 @@ func _ready():
 	popup.add_item("Level Two", 1)
 	popup.add_item("Level Three", 2)
 	popup.id_pressed.connect(_on_item_pressed)
+	popup.about_to_popup.connect(levelCheck)
+	levelCheck()
 
 func _on_item_pressed(id: int):
 	match id:
@@ -23,4 +25,7 @@ func _on_item_pressed(id: int):
 			current = 3
 
 func levelCheck():
-	SceneManager.unlockedLevels[0]
+	var levels = get_popup()
+	for i in levels.item_count:
+		var level = levels.get_item_id(i) + 1
+		levels.set_item_disabled(i, not SceneManager.unlockedLevels[level])
