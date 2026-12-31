@@ -1,7 +1,7 @@
 extends Node
 
 var currentScene = 0
-var listOfScenes = ["res://Scenes/TitleScreen.tscn", "res://Scenes/TestLevel.tscn", "res://Scenes/PlayerMovement.tscn"]
+var listOfScenes = ["res://Scenes/TitleScreen.tscn", "res://Scenes/LevelOne.tscn", "res://Scenes/LevelTwo.tscn","res://Scenes/LevelThree.tscn"]
 
 func loadNextScene():
 	currentScene = (currentScene + 1) % listOfScenes.size()  # wraps to the title screen

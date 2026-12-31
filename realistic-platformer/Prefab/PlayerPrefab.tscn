@@ -256,6 +256,7 @@ hit_from_inside = true
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=1814233800]
 position = Vector2(117, -73)
+zoom = Vector2(0.5, 0.5)
 position_smoothing_enabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=698341776]

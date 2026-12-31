@@ -30,7 +30,7 @@ var footsteps: AudioStreamPlayer
 # ==========================================
 
 @export var jump_height: float = -500.0 #-350
-@export var max_fall_hieght = 200
+@export var max_fall_hieght = 240
 
 var dead = false
 var gravity: float = 9.0
@@ -205,10 +205,10 @@ func update_state() -> void:
 
 	elif x_input != 0:
 		new_state = PlayerState.WALKING
-		max_fall_hieght = 200
+		max_fall_hieght = 280
 	else:
 		new_state = PlayerState.IDLE
-		max_fall_hieght = 200
+		max_fall_hieght = 280
 
 	# Only update when the state actually changes
 	if state != new_state:
