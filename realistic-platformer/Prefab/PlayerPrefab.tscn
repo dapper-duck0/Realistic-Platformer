@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cg55nf05okxd8" path="res://Scripts/PlayerMovement.gd" id="1_wuoir"]
 [ext_resource type="Texture2D" uid="uid://3vaftc7cq4t0" path="res://Assets/Sprites/PlayerTen.png" id="2_wuoir"]
+[ext_resource type="AudioStream" uid="uid://b3mt33p13k7rj" path="res://Assets/Sounds/Music/art_roseman-happy-classical-piano-655884.mp3" id="3_hch3g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jhxb0"]
 
@@ -269,3 +270,8 @@ offset_right = 14.0
 offset_bottom = -22.0
 rounded = true
 show_percentage = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1264428144]
+stream = ExtResource("3_hch3g")
+volume_db = -25.756
+autoplay = true
