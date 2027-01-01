@@ -3,8 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://smqeewk6cnut" path="res://Assets/Sprites/walls-floors/Updated TileMap.png" id="1_5ms4e"]
 [ext_resource type="PackedScene" uid="uid://cmongmi7esypk" path="res://Prefab/PlayerPrefab.tscn" id="2_5ms4e"]
 [ext_resource type="PackedScene" uid="uid://g7cu46e2vi3e" path="res://Prefab/doorPrefab.tscn" id="2_h2ngc"]
-[ext_resource type="Texture2D" uid="uid://c8aobpqe577ed" path="res://Assets/Sprites/Trophy.png" id="3_ujyaq"]
-[ext_resource type="Script" uid="uid://bs28tus8yprkt" path="res://Scripts/Trophy.gd" id="4_oy2kj"]
+[ext_resource type="PackedScene" uid="uid://syqryt4s7rg3" path="res://Prefab/trophyPrefab.tscn" id="3_h2ngc"]
 [ext_resource type="Script" uid="uid://df74d80igakv4" path="res://Scripts/KillBox.gd" id="5_oy2kj"]
 [ext_resource type="PackedScene" uid="uid://dt2kbbefjom71" path="res://Prefab/RedMushroomPrefab.tscn" id="6_sa0i8"]
 [ext_resource type="PackedScene" uid="uid://cr67x6akgiqtx" path="res://Prefab/FallingPlatform.tscn" id="7_rdb2v"]
@@ -67,9 +66,6 @@ tile_size = Vector2i(100, 100)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_062b8")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sa0i8"]
-size = Vector2(68, 75)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rdb2v"]
 size = Vector2(217, 21)
 
@@ -91,17 +87,8 @@ position = Vector2(1051, 289.00003)
 [node name="Area2D" parent="Door" index="0" unique_id=510807467 node_paths=PackedStringArray("player")]
 player = NodePath("../../Player")
 
-[node name="Trophy" type="Sprite2D" parent="." unique_id=1357392731]
+[node name="Trophy" parent="." unique_id=266860314 instance=ExtResource("3_h2ngc")]
 position = Vector2(2774, 395)
-texture = ExtResource("3_ujyaq")
-
-[node name="Area2D" type="Area2D" parent="Trophy" unique_id=1165420379 node_paths=PackedStringArray("playerInput")]
-script = ExtResource("4_oy2kj")
-playerInput = NodePath("../../Player")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Trophy/Area2D" unique_id=1709191028]
-position = Vector2(0, 18)
-shape = SubResource("RectangleShape2D_sa0i8")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1333111324]
 script = ExtResource("5_oy2kj")
