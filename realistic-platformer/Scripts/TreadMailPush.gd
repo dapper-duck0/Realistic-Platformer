@@ -2,26 +2,35 @@ extends Area2D
 
 @export var speed: float = 240
 @export var right: bool = true
+var player: CharacterBody2D
+var is_touching = false
+var speed_decay = false
 
 func _physics_process(delta: float) -> void:
+	if not is_touching and speed_decay:
+		if right:
+			if player.extra_force > 0:	
+				player.extra_force -= 3.0
+			else:
+				player.extra_force = 0 		
+				speed_decay = false
+		elif not right:
+			if player.extra_force < 0:
+				player.extra_force += 3.0
+			else:
+				player.extra_force = 0
+				speed_decay = false
+		
+	
 	for body in get_overlapping_bodies():
 		if body.name == "Player":
 			body.extra_force = speed
-			print(body.extra_force)
+			player = body
+			if not is_touching:
+				is_touching = true
 
 func _on_body_exited(body: Node2D):
 	if body.name == "Player":
-		if right:
-			while body.extra_force > 0:
-				await get_tree().create_timer(0.01).timeout
-				body.extra_force -= 2.0
-		elif not right:
-			while body.extra_force < 0:
-				await get_tree().create_timer(0.01).timeout
-				body.extra_force += 2.0
-		body.extra_force = 0 
-		
-		
-		
-		
+		speed_decay = true
+		is_touching = false	
 		
