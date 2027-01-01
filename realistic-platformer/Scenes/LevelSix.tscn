@@ -82,7 +82,7 @@ shape = SubResource("RectangleShape2D_r1hew")
 position = Vector2(3876, 1551)
 
 [node name="Area2D" parent="MediumTreadMail2" index="2" unique_id=1784138052]
-speed = -240.0
+speed = -210.0
 right = false
 
 [editable path="Door2"]
