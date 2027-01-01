@@ -51,7 +51,7 @@ position = Vector2(3047, 72)
 rotation = -1.9600048
 
 [node name="Player" parent="." unique_id=2025709935 instance=ExtResource("7_jgvmp")]
-position = Vector2(138, 501)
+position = Vector2(255, 496)
 
 [node name="redMushroom2" parent="." unique_id=555742370 node_paths=PackedStringArray("playerInput") instance=ExtResource("6_3u1uu")]
 position = Vector2(4013, -421)
@@ -158,5 +158,28 @@ position = Vector2(-1124, -1003)
 
 [node name="Trophy" parent="." unique_id=266860314 instance=ExtResource("8_241xj")]
 position = Vector2(-1246, -1313)
+
+[node name="SawBlade3" parent="." unique_id=695806315 instance=ExtResource("5_at6tv")]
+position = Vector2(2370.0002, -1603)
+rotation = 3.1415927
+
+[node name="SawBlade4" parent="." unique_id=1458980120 instance=ExtResource("5_at6tv")]
+position = Vector2(2584.0002, -1606)
+rotation = 3.1415927
+
+[node name="SawBlade5" parent="." unique_id=1543543836 instance=ExtResource("5_at6tv")]
+position = Vector2(2793.0002, -1605.9999)
+rotation = 3.1415927
+
+[node name="SawBlade6" parent="." unique_id=1940960133 instance=ExtResource("5_at6tv")]
+position = Vector2(3007.0005, -1604.0001)
+rotation = 3.1415927
+
+[node name="SawBlade7" parent="." unique_id=2052181049 instance=ExtResource("5_at6tv")]
+position = Vector2(4384, -1525)
+
+[node name="SawBlade8" parent="." unique_id=345378266 instance=ExtResource("5_at6tv")]
+position = Vector2(4390, -1604.0001)
+rotation = 3.1415927
 
 [editable path="LargeTreadMail"]
