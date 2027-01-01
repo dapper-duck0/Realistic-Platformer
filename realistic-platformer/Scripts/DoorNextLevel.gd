@@ -15,7 +15,7 @@ func _ready():
 
 func _process(delta):
 	if bodyHere:
-		if Input.is_key_pressed(KEY_E) and not player.dead:
+		if Input.is_key_pressed(KEY_E) and not player.dead and player.is_on_floor():
 			update_scene()
 
 func _body_entered(body: Node2D):

@@ -21,7 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://b432fkipneeom" path="res://Assets/UI/current/2.png" id="18_fvr0n"]
 [ext_resource type="Texture2D" uid="uid://dufu548igx2tf" path="res://Assets/UI/current/3.png" id="19_o6bmn"]
 
-[node name="Node2D" type="Node2D" unique_id=180902821]
+[node name="Node2D2" type="Node2D" unique_id=180902821]
 
 [node name="TileMapLayer" parent="." unique_id=2100170460 instance=ExtResource("1_uebgo")]
 position = Vector2(-7, -11)

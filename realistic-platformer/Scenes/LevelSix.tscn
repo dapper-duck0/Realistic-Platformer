@@ -1,0 +1,65 @@
+[gd_scene format=4 uid="uid://bluybspb7sq0a"]
+
+[ext_resource type="PackedScene" uid="uid://bfqns0jetugfp" path="res://Prefab/TileMapPrefab.tscn" id="1_84wgu"]
+[ext_resource type="PackedScene" uid="uid://g7cu46e2vi3e" path="res://Prefab/doorPrefab.tscn" id="2_v63gf"]
+[ext_resource type="Script" uid="uid://df74d80igakv4" path="res://Scripts/KillBox.gd" id="3_wtil2"]
+[ext_resource type="PackedScene" uid="uid://dt2kbbefjom71" path="res://Prefab/RedMushroomPrefab.tscn" id="4_sryq8"]
+[ext_resource type="PackedScene" uid="uid://cmongmi7esypk" path="res://Prefab/PlayerPrefab.tscn" id="5_tad56"]
+[ext_resource type="PackedScene" uid="uid://j8mn8vpfdda5" path="res://Prefab/medium_tread_prefab.tscn" id="7_wtil2"]
+[ext_resource type="PackedScene" uid="uid://bskw7orw2bs40" path="res://Prefab/Large_tread_prefab.tscn" id="8_sryq8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rdb2v"]
+size = Vector2(2730, 11.25)
+
+[node name="Node2D" type="Node2D" unique_id=600708594]
+
+[node name="TileMapLayer" parent="." unique_id=2100170460 instance=ExtResource("1_84wgu")]
+tile_map_data = PackedByteArray("AAAIAAYAAAABAAAAAAAJAAYAAAABAAAAAAAKAAYAAAABAAAAAAAIAAUAAAABAAAAAAAJAAUAAAABAAAAAAAKAAUAAAABAAAAAAAKAAcAAAABAAAAAAAQAA0AAAACAAAAAAATAA0AAAACAAAAAAARAA0AAAACAAAAAAASAA0AAAACAAAAAAD8/wYAAAAAAAAAAAD4/wYAAAAIAAAAAAD6/wYAAAADAAAAAAD5/wYAAAACAAAAAAD7/wYAAAAOAAAAAAD8/wUAAAAAAAAAAAD7/wUAAAAAAAAAAAD6/wUAAAAAAAAAAAD5/wUAAAAAAAAAAAD4/wUAAAAAAAAAAAD3/wUAAAAQAAAAAAD3/wYAAAATAAAAAAD3/wQAAAAQAAAAAAD4/wQAAAAAAAAAAAD5/wQAAAAAAAAAAAD6/wQAAAAAAAAAAAD7/wQAAAAAAAAAAAD8/wQAAAAAAAAAAAAIAAQAAAABAAAAAAD3/wMAAAAQAAAAAAD4/wMAAAAAAAAAAAD5/wMAAAAAAAAAAAD6/wMAAAAAAAAAAAD7/wMAAAAAAAAAAAD8/wMAAAAAAAAAAAAIAAMAAAABAAAAAAAJAAQAAAABAAAAAAAJAAMAAAABAAAAAAAKAAMAAAABAAAAAAAKAAQAAAABAAAAAAAIAAIAAAABAAAAAAAJAAIAAAABAAAAAAAKAAIAAAABAAAAAAAIAAEAAAABAAAAAAAJAAEAAAABAAAAAAAKAAEAAAABAAAAAAD4/wIAAAABAAAAAAD7/wcAAAAQAAAAAAD7/wgAAAAQAAAAAAD7/wkAAAAQAAAAAAD7/woAAAAQAAAAAAD8/woAAAABAAAAAAD8/wkAAAAAAAAAAAD+/woAAAABAAAAAAD//woAAAABAAAAAAAAAAoAAAABAAAAAAD9/woAAAABAAAAAAD8/wcAAAAAAAAAAAD8/wgAAAAAAAAAAAABAAoAAAABAAAAAAACAAoAAAABAAAAAAD7/wsAAAAQAAAAAAD7/wwAAAAQAAAAAAD8/wwAAAABAAAAAAD9/wwAAAABAAAAAAD+/wwAAAABAAAAAAD//wwAAAABAAAAAAAAAAwAAAABAAAAAAABAAwAAAABAAAAAAACAAwAAAABAAAAAAADAAwAAAABAAAAAAAEAAwAAAABAAAAAAAFAAwAAAABAAAAAAAGAAwAAAABAAAAAAAGAAsAAAABAAAAAAAHAAsAAAABAAAAAAAHAAwAAAABAAAAAAAFAAsAAAABAAAAAAAEAAsAAAABAAAAAAADAAsAAAABAAAAAAACAAsAAAABAAAAAAABAAsAAAABAAAAAAAAAAsAAAABAAAAAAD//wsAAAABAAAAAAD+/wsAAAABAAAAAAD9/wsAAAABAAAAAAD8/wsAAAABAAAAAAADAAoAAAABAAAAAAAEAAoAAAABAAAAAAAFAAoAAAABAAAAAAAGAAoAAAABAAAAAAAHAAoAAAABAAAAAAAIAAcAAAABAAAAAAD7/w0AAAATAAAAAAD8/w0AAAACAAAAAAD9/w0AAAACAAAAAAD+/w0AAAACAAAAAAD//w0AAAACAAAAAAAAAA0AAAACAAAAAAABAA0AAAACAAAAAAACAA0AAAACAAAAAAADAA0AAAACAAAAAAAEAA0AAAACAAAAAAAFAA0AAAACAAAAAAAGAA0AAAACAAAAAAAHAA0AAAACAAAAAAAJAAcAAAABAAAAAAD8/wIAAAABAAAAAAD8/wEAAAABAAAAAAD7/wEAAAABAAAAAAD7/wIAAAABAAAAAAD6/wIAAAABAAAAAAD6/wEAAAABAAAAAAD5/wEAAAABAAAAAAD5/wIAAAABAAAAAAD4/wEAAAABAAAAAAD3/wIAAAAQAAAAAAD3/wEAAAAQAAAAAAAIAA0AAAACAAAAAAAJAA0AAAACAAAAAAAKAA0AAAACAAAAAAALAA0AAAACAAAAAAAMAA0AAAACAAAAAAANAA0AAAACAAAAAAAOAA0AAAACAAAAAAAPAA0AAAACAAAAAAAUAA0AAAACAAAAAAAVAAkAAAANAAAAAAAVAA0AAAASAAAAAAAVAAwAAAARAAAAAAAVAAsAAAARAAAAAAAVAAoAAAARAAAAAAAWAAkAAAADAAAAAAAXAAkAAAACAAAAAAAYAAkAAAACAAAAAAAZAAkAAAACAAAAAAAaAAkAAAACAAAAAAAbAAkAAAACAAAAAAAAAAYAAAACAAAAAAABAAYAAAACAAAAAAA=")
+
+[node name="Door2" parent="." unique_id=280248410 instance=ExtResource("2_v63gf")]
+position = Vector2(1910.9999, 1292)
+
+[node name="Area2D" parent="Door2" index="0" unique_id=510807467 node_paths=PackedStringArray("player")]
+player = NodePath("../../Player")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1333111324]
+script = ExtResource("3_wtil2")
+Type = "Pit"
+RespondLocation = Vector2(214, 586)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=268290837]
+position = Vector2(229.25, 1292.25)
+shape = SubResource("RectangleShape2D_rdb2v")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=28608070]
+script = ExtResource("3_wtil2")
+Type = "Pit"
+RespondLocation = Vector2(214, 586)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=783517922]
+position = Vector2(3593, 1288)
+shape = SubResource("RectangleShape2D_rdb2v")
+
+[node name="redMushroom" parent="." unique_id=658610905 node_paths=PackedStringArray("playerInput") instance=ExtResource("4_sryq8")]
+position = Vector2(2211, 221)
+playerInput = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=120146716 instance=ExtResource("5_tad56")]
+position = Vector2(-619, 596)
+
+[node name="MediumTreadMail" parent="." unique_id=1467418447 instance=ExtResource("7_wtil2")]
+position = Vector2(-206, 659)
+
+[node name="Area2D" parent="MediumTreadMail" index="2" unique_id=1784138052]
+speed = -240.0
+right = false
+
+[node name="LargeTreadMail" parent="." unique_id=1948923366 instance=ExtResource("8_sryq8")]
+position = Vector2(424, 665)
+
+[node name="Area2D" parent="LargeTreadMail" index="2" unique_id=1784138052]
+speed = 700.0
+
+[editable path="Door2"]
+[editable path="MediumTreadMail"]
+[editable path="LargeTreadMail"]
