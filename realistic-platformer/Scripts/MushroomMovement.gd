@@ -3,16 +3,16 @@ extends RigidBody2D
 @export var BaseMoveSpeed = 2.0
 @export var playerInput: CharacterBody2D
 @export var verticle = false
+@export var freezeY = false
+var lockedY: float
 
-#var velocity
-
-#func _ready():
-	#velocity = Vector2(-200, -200).normalized() * BaseMoveSpeed
-
-
-	#position += transform.x * BaseMoveSpeed
+func _ready() -> void:
+	lockedY = global_position.y
 	
-	#move_and_collide(transform.y / 2)
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if freezeY:
+		state.linear_velocity.y = 0
+		state.transform.origin.y = lockedY
 
 func _physics_process(_delta: float) -> void:
 	var collision = move_and_collide(Vector2())

@@ -51,7 +51,7 @@ position = Vector2(3047, 72)
 rotation = -1.9600048
 
 [node name="Player" parent="." unique_id=2025709935 instance=ExtResource("7_jgvmp")]
-position = Vector2(181, 498)
+position = Vector2(-362, -1952)
 
 [node name="redMushroom2" parent="." unique_id=555742370 node_paths=PackedStringArray("playerInput") instance=ExtResource("6_3u1uu")]
 position = Vector2(4013, -421)
@@ -167,11 +167,15 @@ position = Vector2(0, 15)
 
 [node name="redMushroom" parent="Trophy/Area2D" index="1" unique_id=2034302311 node_paths=PackedStringArray("playerInput") instance=ExtResource("6_3u1uu")]
 position = Vector2(-1039, 30)
+lock_rotation = true
 playerInput = NodePath("../../../Player")
+freezeY = true
 
 [node name="redMushroom2" parent="Trophy/Area2D" index="2" unique_id=1480248160 node_paths=PackedStringArray("playerInput") instance=ExtResource("6_3u1uu")]
 position = Vector2(-251, 35)
+lock_rotation = true
 playerInput = NodePath("../../../Player")
+freezeY = true
 
 [node name="SawBlade3" parent="." unique_id=695806315 instance=ExtResource("5_at6tv")]
 position = Vector2(2370.0002, -1603)
