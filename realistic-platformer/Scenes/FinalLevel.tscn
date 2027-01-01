@@ -51,7 +51,7 @@ position = Vector2(3047, 72)
 rotation = -1.9600048
 
 [node name="Player" parent="." unique_id=2025709935 instance=ExtResource("7_jgvmp")]
-position = Vector2(250, 500)
+position = Vector2(138, 501)
 
 [node name="redMushroom2" parent="." unique_id=555742370 node_paths=PackedStringArray("playerInput") instance=ExtResource("6_3u1uu")]
 position = Vector2(4013, -421)
@@ -129,7 +129,7 @@ position = Vector2(3345, -1332)
 position = Vector2(1974, -1724)
 
 [node name="LargeTreadMail2" parent="." unique_id=1239743742 instance=ExtResource("4_28ntf")]
-position = Vector2(1209, -1428)
+position = Vector2(1213, -1544)
 
 [node name="redMushroom5" parent="." unique_id=961501185 node_paths=PackedStringArray("playerInput") instance=ExtResource("6_3u1uu")]
 position = Vector2(-161, -1073)

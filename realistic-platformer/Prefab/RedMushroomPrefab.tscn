@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dvc2ocymgk2b0" path="res://Scripts/MushroomDetection.gd" id="3_nce2s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r1hew"]
-size = Vector2(46, 39)
+size = Vector2(46, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsxle"]
 size = Vector2(34, 29)
@@ -21,7 +21,7 @@ texture = ExtResource("2_nce2s")
 script = ExtResource("3_nce2s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1482917747]
-position = Vector2(-5, -1.5)
+position = Vector2(-5, -9)
 shape = SubResource("RectangleShape2D_r1hew")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=633058676]
