@@ -20,8 +20,6 @@ func _on_body_entered(body: Node2D) -> void:
 		vertexExplode.call_deferred()
 
 
-
-
 func vertexExplode():
 	
 	var parent = get_parent()
@@ -54,4 +52,5 @@ func vertexExplode():
 		holder.add_child(audio)
 		audio.volume_db = -20
 		audio.play()
+		get_tree().create_timer(4.0).timeout.connect(SceneManager.loadSelectLevel.bind(-1))
 	parent.queue_free()  

@@ -13,5 +13,9 @@ func loadSelectLevel(Level: int):
 	currentScene = Level
 	get_tree().change_scene_to_file.call_deferred(listOfScenes[Level])
 
+func loadCredits():
+	currentScene = 0
+	get_tree().change_scene_to_file.call_deferred("res://Scenes/Credits.tscn")
+
 func reloadCurrentScene():
 	get_tree().change_scene_to_file.call_deferred(listOfScenes[currentScene])
