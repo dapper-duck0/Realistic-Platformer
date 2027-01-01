@@ -15,7 +15,7 @@ extends RigidBody2D
 	#move_and_collide(transform.y / 2)
 
 func _physics_process(_delta: float) -> void:
-	var collision = move_and_collide(transform.x * BaseMoveSpeed)
+	var collision = move_and_collide(Vector2())
 	if verticle:
 		move_and_collide(transform.y * BaseMoveSpeed)
 		collision = move_and_collide(transform.y * BaseMoveSpeed)
