@@ -51,7 +51,7 @@ position = Vector2(3047, 72)
 rotation = -1.9600048
 
 [node name="Player" parent="." unique_id=2025709935 instance=ExtResource("7_jgvmp")]
-position = Vector2(-521, -909)
+position = Vector2(250, 500)
 
 [node name="redMushroom2" parent="." unique_id=555742370 node_paths=PackedStringArray("playerInput") instance=ExtResource("6_3u1uu")]
 position = Vector2(4013, -421)
