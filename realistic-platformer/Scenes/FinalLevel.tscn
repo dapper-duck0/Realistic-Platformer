@@ -55,7 +55,7 @@ position = Vector2(3047, 72)
 rotation = -1.9600048
 
 [node name="Player" parent="." unique_id=2025709935 instance=ExtResource("7_jgvmp")]
-position = Vector2(164, 496)
+position = Vector2(135, 496)
 
 [node name="redMushroom2" parent="." unique_id=555742370 node_paths=PackedStringArray("playerInput") instance=ExtResource("6_3u1uu")]
 position = Vector2(4013, -421)
@@ -401,7 +401,7 @@ position = Vector2(-1900, -2328)
 position = Vector2(-2068, -2363)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1934100146]
-position = Vector2(164, 496)
+position = Vector2(151, 671)
 scale = Vector2(2, 2)
 script = ExtResource("9_bhabl")
 Type = "Pit"
