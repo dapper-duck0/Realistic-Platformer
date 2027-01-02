@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://dt2kbbefjom71" path="res://Prefab/RedMushroomPrefab.tscn" id="6_3u1uu"]
 [ext_resource type="PackedScene" uid="uid://cmongmi7esypk" path="res://Prefab/PlayerPrefab.tscn" id="7_jgvmp"]
 [ext_resource type="PackedScene" uid="uid://syqryt4s7rg3" path="res://Prefab/trophyPrefab.tscn" id="8_241xj"]
+[ext_resource type="Script" uid="uid://df74d80igakv4" path="res://Scripts/KillBox.gd" id="9_bhabl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_28ntf"]
+size = Vector2(14444, 20)
 
 [node name="Node2D" type="Node2D" unique_id=1555082502]
 
@@ -395,6 +399,16 @@ position = Vector2(-1900, -2328)
 
 [node name="RigidBody2D65" parent="." unique_id=1325535135 instance=ExtResource("3_bhabl")]
 position = Vector2(-2068, -2363)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1934100146]
+position = Vector2(164, 496)
+scale = Vector2(2, 2)
+script = ExtResource("9_bhabl")
+Type = "Pit"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1550385144]
+position = Vector2(-338, 92.5)
+shape = SubResource("RectangleShape2D_28ntf")
 
 [editable path="LargeTreadMail"]
 [editable path="Trophy"]

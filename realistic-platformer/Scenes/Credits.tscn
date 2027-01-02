@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dfpjjljkiu4bs"]
 
 [ext_resource type="PackedScene" uid="uid://bfqns0jetugfp" path="res://Prefab/TileMapPrefab.tscn" id="1_i8h6y"]
+[ext_resource type="Script" uid="uid://dkm7sa0tc7bk3" path="res://Scripts/Credits.gd" id="2_xbebw"]
 
 [node name="Node2D" type="Node2D" unique_id=1080675441]
 
@@ -10,6 +11,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAACAAA
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1199366735]
 position = Vector2(573, 329)
+script = ExtResource("2_xbebw")
 
 [node name="Label" type="Label" parent="." unique_id=1474875307]
 offset_left = 88.0

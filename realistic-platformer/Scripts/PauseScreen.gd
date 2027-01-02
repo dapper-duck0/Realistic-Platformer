@@ -27,9 +27,14 @@ void fragment() {
 	center.add_child(box)
 
 	add_button(box, "Resume", toggle_pause)
+	add_button(box, "Reset Level", reset_level)
 	add_button(box, "Title Screen", go_to_title)
 
 	hide()
+
+func reset_level():
+	toggle_pause()
+	SceneManager.reloadCurrentScene()
 
 func add_button(box: VBoxContainer, text: String, action: Callable):
 	var button = Button.new()
