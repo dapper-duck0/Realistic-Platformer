@@ -30,7 +30,8 @@ var footsteps: AudioStreamPlayer
 # ==========================================
 
 @export var jump_height: float = -500.0 #-350
-@export var max_fall_hieght = 240
+@export var max_fall_hieght = 280
+var fall_hieght = max_fall_hieght
 
 var dead = false
 var gravity: float = 9.0
@@ -197,18 +198,18 @@ func _physics_process(delta: float) -> void:
 
 func update_state() -> void:
 
-	var new_state: PlayerState
+	var new_state: PlayerState 
 	
 	if Input.is_action_pressed("sprint") and not out_of_statima:
 		new_state = PlayerState.SPRINTING
-		max_fall_hieght = 400
+		fall_hieght = max_fall_hieght + 120 ## 400
 
 	elif x_input != 0:
 		new_state = PlayerState.WALKING
-		max_fall_hieght = 280
+		fall_hieght = max_fall_hieght ## 280
 	else:
 		new_state = PlayerState.IDLE
-		max_fall_hieght = 280
+		fall_hieght = max_fall_hieght ## 280
 
 	# Only update when the state actually changes
 	if state != new_state:
@@ -281,7 +282,7 @@ func check_fall_damage():
 			SoundManager.play("res://Assets/Sounds/PlayerSounds/Land.mp3")
 			was_in_air = false
 			ending_y = global_position.y
-			if (ending_y - starting_y)  > max_fall_hieght:
+			if (ending_y - starting_y)  > fall_hieght:
 				break_legs()
 			starting_y = global_position.y
 
