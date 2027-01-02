@@ -419,7 +419,7 @@ scale = Vector2(5.4599996, 3.251176)
 Type = "Win"
 
 [node name="BlueMushroom" type="RigidBody2D" parent="." unique_id=658610905]
-position = Vector2(831, -61)
+position = Vector2(861, -61)
 gravity_scale = 0.0
 script = ExtResource("7_5qoai")
 BaseMoveSpeed = 0.5
@@ -427,7 +427,7 @@ verticle = true
 
 [node name="ReverseControllsMusroom" type="Sprite2D" parent="BlueMushroom" unique_id=245209979]
 position = Vector2(1, 0)
-scale = Vector2(70, 70)
+scale = Vector2(75, 75)
 texture = ExtResource("8_jpdlp")
 
 [node name="Area2D" type="Area2D" parent="BlueMushroom" unique_id=960798378]
