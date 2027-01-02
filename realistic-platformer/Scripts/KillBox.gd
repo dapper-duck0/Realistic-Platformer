@@ -34,4 +34,7 @@ func mocking_Death():
 		audio_bank.append("res://Assets/Sounds/sawDeath/saw2.mp3")
 	if Type == "Shroom":
 		pass
+	if Type == "Win":
+		SceneManager.currentScene = 0
+		get_tree().change_scene_to_file.call_deferred("res://Scenes/TitleScreen.tscn")
 	SoundManager.play(audio_bank.pick_random())
