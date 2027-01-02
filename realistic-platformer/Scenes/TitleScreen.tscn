@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://mdf2sdy74nhd" path="res://Scripts/CurrentLevelDesplay.gd" id="17_fvr0n"]
 [ext_resource type="Texture2D" uid="uid://b432fkipneeom" path="res://Assets/UI/current/2.png" id="18_fvr0n"]
 [ext_resource type="Texture2D" uid="uid://dufu548igx2tf" path="res://Assets/UI/current/3.png" id="19_o6bmn"]
+[ext_resource type="Texture2D" uid="uid://dub6t8wdflubn" path="res://Assets/Sprites/CreditsButtonIMG.png" id="21_fvr0n"]
+[ext_resource type="Script" uid="uid://bam0ha7dr0jja" path="res://Scripts/CreditButton.gd" id="22_o6bmn"]
 
 [node name="Node2D2" type="Node2D" unique_id=180902821]
 
@@ -176,3 +178,11 @@ texture = ExtResource("19_o6bmn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1526913399]
 position = Vector2(578, 322)
+
+[node name="Button3" type="Button" parent="." unique_id=1152854970]
+offset_left = 110.0
+offset_top = 545.0
+offset_right = 299.0
+offset_bottom = 594.0
+icon = ExtResource("21_fvr0n")
+script = ExtResource("22_o6bmn")
