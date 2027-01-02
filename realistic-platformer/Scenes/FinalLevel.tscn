@@ -122,10 +122,6 @@ position = Vector2(3890, -1232)
 position = Vector2(4308, -85)
 playerInput = NodePath("../Player")
 
-[node name="redMushroom4" parent="." unique_id=1257307928 node_paths=PackedStringArray("playerInput") instance=ExtResource("6_3u1uu")]
-position = Vector2(3774, -999)
-playerInput = NodePath("../Player")
-
 [node name="RigidBody2D23" parent="." unique_id=105749994 instance=ExtResource("3_bhabl")]
 position = Vector2(3345, -1332)
 
@@ -409,6 +405,11 @@ Type = "Pit"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1550385144]
 position = Vector2(-338, 92.5)
 shape = SubResource("RectangleShape2D_28ntf")
+
+[node name="BlueMushroom8" parent="." unique_id=1782557948 node_paths=PackedStringArray("playerInput") instance=ExtResource("2_241xj")]
+position = Vector2(3772, -1007)
+playerInput = NodePath("../Player")
+freezeY = true
 
 [editable path="LargeTreadMail"]
 [editable path="Trophy"]
