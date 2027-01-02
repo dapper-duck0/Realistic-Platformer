@@ -411,6 +411,25 @@ position = Vector2(3772, -1007)
 playerInput = NodePath("../Player")
 freezeY = true
 
+[node name="BlueMushroom9" parent="." unique_id=360933947 instance=ExtResource("2_241xj")]
+position = Vector2(-2695, -1580)
+freezeY = true
+
+[node name="BlueMushroom10" parent="." unique_id=1397460041 instance=ExtResource("2_241xj")]
+position = Vector2(1646, 162)
+BaseMoveSpeed = 10.0
+verticle = true
+
+[node name="BlueMushroom11" parent="." unique_id=1635977452 instance=ExtResource("2_241xj")]
+position = Vector2(2046, 170)
+BaseMoveSpeed = 10.0
+verticle = true
+
+[node name="BlueMushroom12" parent="." unique_id=1877545254 instance=ExtResource("2_241xj")]
+position = Vector2(193, -867)
+BaseMoveSpeed = 5.0
+freezeY = true
+
 [editable path="LargeTreadMail"]
 [editable path="Trophy"]
 [editable path="Node2D/RigidBody2D43"]
