@@ -203,7 +203,7 @@ _data = {
 size = Vector2(33.41976, 22.444448)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5qoai"]
-size = Vector2(1550.5, 20)
+size = Vector2(9919.25, 20)
 
 [node name="Node2D" type="Node2D" unique_id=1080675441]
 position = Vector2(109, 334)
@@ -446,10 +446,10 @@ script = ExtResource("2_xbebw")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=342998956]
 script = ExtResource("9_cmrso")
-Type = "Win"
+Type = "Wrong"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1731850971]
-position = Vector2(642.75, 4198)
+position = Vector2(2772.375, 4244)
 shape = SubResource("RectangleShape2D_5qoai")
 
 [editable path="SawBlade"]
