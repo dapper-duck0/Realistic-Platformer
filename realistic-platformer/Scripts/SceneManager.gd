@@ -2,7 +2,7 @@ extends Node
 
 const SAVE_PATH := "user://savegame.save"
 var currentScene = 0
-var unlockedLevels = [true, true, false, false]
+var unlockedLevels = [true, true, false, false, false, false, false, false, false]
 var listOfScenes = ["res://Scenes/TitleScreen.tscn", "res://Scenes/LevelOne.tscn", "res://Scenes/LevelTwo.tscn","res://Scenes/LevelThree.tscn"]
 
 func _ready() -> void:
